@@ -27,13 +27,13 @@ from app.db.models import AuthToken, ChatConversation, ChatState, User, utcnow
 
 from . import llm
 from .intent import extract, is_no, is_quantity_only, is_yes, normalise
-from .planner import DISH_WORDS, Planner
+from .planner import DISH_WORDS, Planner, _words_for
 from .toolbox import Toolbox, connect
 
 log = logging.getLogger("twiggy.genie")
 _locks: dict[int, asyncio.Lock] = {}
 llm_transport = None  # tests inject a fake model API here
-LLM_REQUEST_TIMEOUT_SECONDS = 15
+LLM_REQUEST_TIMEOUT_SECONDS = 45
 
 
 def fresh_state() -> dict:
@@ -212,29 +212,48 @@ async def _turn(app, user_id: int, message: str, emit, conversation_id: str | No
             open_options = state.pop("options", None)
             open_replace = state.pop("replace", None)
             toolbox.allow_cancel = bool(re.search(r"\bcancel", message, re.I))
-            if settings.llm_api_key:
-                try:
-                    reply = await asyncio.wait_for(
-                        llm.run(toolbox, state["history"], message, prompt, relay,
-                                usage, llm_transport),
-                        timeout=LLM_REQUEST_TIMEOUT_SECONDS,
-                    )
-                    mode = settings.llm_model
-                except asyncio.TimeoutError:
-                    log.warning("Gemini request timed out after %s seconds; using rules",
-                                LLM_REQUEST_TIMEOUT_SECONDS)
-                except Exception as exc:  # outage, quota, bad key: keep serving
-                    reason = str(exc).strip() or "no error details"
-                    log.warning("LLM unavailable, using rules (%s): %s",
-                                type(exc).__name__, reason, exc_info=True)
-            if mode == "rules":
+            has_named_item = bool(_words_for(normalise(message)))
+            use_menu_matcher = bool(open_options) or (facts.quantity is None and has_named_item)
+            if use_menu_matcher:
                 if open_options:
                     state["options"] = open_options
-                if open_replace:
-                    state["replace"] = open_replace
                 planner = Planner(toolbox, state, info["city"], info["effective_diet"],
                                   info["avoid"], info["usual"])
                 reply = await planner.handle(message, facts)
+            else:
+                original_cart = {
+                    (item["dish_id"], item["quantity"]) for item in info["cart"]["items"]
+                }
+                if settings.llm_api_key:
+                    try:
+                        reply = await asyncio.wait_for(
+                            llm.run(toolbox, state["history"], message, prompt, relay,
+                                    usage, llm_transport),
+                            timeout=LLM_REQUEST_TIMEOUT_SECONDS,
+                        )
+                        mode = settings.llm_model
+                    except asyncio.TimeoutError:
+                        log.warning("Gemini request timed out after %s seconds; using rules",
+                                    LLM_REQUEST_TIMEOUT_SECONDS)
+                    except Exception as exc:  # outage, quota, bad key: keep serving
+                        reason = str(exc).strip() or "no error details"
+                        log.warning("LLM unavailable, using rules (%s): %s",
+                                    type(exc).__name__, reason, exc_info=True)
+                if mode == "rules" and not toolbox.cart_changed:
+                    with session_scope() as db:
+                        live_cart = cart_service.view_cart(db, db.get(User, user_id))
+                    current_cart = {
+                        (item.dish_id, item.quantity) for item in live_cart.items
+                    }
+                    toolbox.cart_changed = current_cart != original_cart
+                    if not toolbox.cart_changed:
+                        if open_options:
+                            state["options"] = open_options
+                        if open_replace:
+                            state["replace"] = open_replace
+                        planner = Planner(toolbox, state, info["city"], info["effective_diet"],
+                                          info["avoid"], info["usual"])
+                        reply = await planner.handle(message, facts)
             with session_scope() as db:
                 has_items = bool(cart_service.view_cart(db, db.get(User, user_id)).items)
             # While Genie is waiting for an answer, a "yes" must answer that question,

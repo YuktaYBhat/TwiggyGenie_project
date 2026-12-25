@@ -77,6 +77,47 @@ def test_numbered_option_two_does_not_set_quantity_to_two(client, make_user, say
     assert len(items) == 1 and items[0]["quantity"] == 1
 
 
+@pytest.mark.parametrize("count_reply", ["two", "दो प्लेट"])
+def test_plate_count_after_numbered_list_keeps_options_open(client, make_user, say, count_reply):
+    user = make_user(diet="veg", budget=3000)
+    text, _ = say(user, "paneer")
+    assert "Reply with a number" in text
+    assert not cart(client, user)["items"]
+
+    text, _ = say(user, count_reply)
+    assert "2 plate" in text and "Which option" in text
+    assert not cart(client, user)["items"]
+
+    say(user, "2")
+    items = cart(client, user)["items"]
+    assert len(items) == 1 and items[0]["quantity"] == 2
+
+
+@pytest.mark.parametrize("message", ["idlli", "idli", "iddalli", "iddali"])
+def test_common_idli_typos_are_understood(client, make_user, say, message):
+    user = make_user(diet="veg", budget=2000)
+    text, events = say(user, message)
+    assert "Idli" in text and "Which one should I add?" in text
+    assert not cart(client, user)["items"]
+    text, events = say(user, "1")
+    assert cart(client, user)["items"][0]["name"].startswith("Idli")
+    assert any(e["type"] == "preview" for e in events)
+
+
+@pytest.mark.parametrize("message", ["snacks", "snaks"])
+def test_snack_request_offers_three_safe_options(client, make_user, say, message):
+    user = make_user(diet="veg", allergens=["peanut"], budget=2000)
+    text, _ = say(user, message)
+    option_lines = [line for line in text.splitlines() if line[:2] in ("1.", "2.", "3.")]
+    assert len(option_lines) == 3
+    assert all("Peanut Chikki" not in line for line in option_lines)
+    assert "Which one should I add?" in text
+    assert not cart(client, user)["items"]
+
+    say(user, "2")
+    assert len(cart(client, user)["items"]) == 1
+
+
 def test_single_plate_word_is_an_explicit_quantity(client, make_user, say):
     user = make_user()
     text, events = say(user, "one masala dosa")
@@ -87,6 +128,9 @@ def test_single_plate_word_is_an_explicit_quantity(client, make_user, say):
 def test_hindi_dish_and_plate_count_are_understood(client, make_user, say):
     user = make_user(diet="veg", budget=2000)
     text, events = say(user, "मुझे पनीर बटर मसाला चाहिए")
+    assert "Which one should I add?" in text
+    assert not cart(client, user)["items"]
+    text, events = say(user, "1")
     assert cart(client, user)["items"][0]["quantity"] == 1
     assert any(e["type"] == "preview" for e in events)
 
@@ -98,6 +142,9 @@ def test_hindi_dish_and_plate_count_are_understood(client, make_user, say):
 def test_hindi_speech_to_text_idli_variant_is_understood(client, make_user, say):
     user = make_user(diet="veg", budget=2000)
     text, events = say(user, "एडली सांभर")
+    assert "Which one should I add?" in text
+    assert not cart(client, user)["items"]
+    text, events = say(user, "1")
     assert cart(client, user)["items"][0]["quantity"] == 1
     assert any(e["type"] == "preview" for e in events)
 
@@ -156,7 +203,9 @@ def test_make_it_two_with_an_empty_cart_asks(client, make_user, say):
 
 def test_multi_turn_edits(client, make_user, say):
     user = make_user(diet="veg", budget=2000)
-    say(user, "paneer butter masala")
+    text, _ = say(user, "paneer butter masala")
+    assert "Which one should I add?" in text
+    say(user, "1")
     say(user, "make it two")
     assert cart(client, user)["items"][0]["quantity"] == 2
     say(user, "swap the paneer for something less spicy")
@@ -227,7 +276,8 @@ def fake_model(monkeypatch):
     return install
 
 
-def test_llm_cannot_place_orders_and_code_shows_the_preview(client, make_user, say, fake_model):
+def test_llm_cannot_place_orders_and_code_shows_the_preview(client, make_user, say, fake_model, monkeypatch):
+    monkeypatch.setattr(settings, "llm_model", "gemini-2.5-flash")
     model = fake_model(("place_order", {"confirmation_id": "x"}), ("add_to_cart", {"dish_id": "D0001"}),
                        "I added a dosa.")
     user = make_user()
@@ -235,6 +285,7 @@ def test_llm_cannot_place_orders_and_code_shows_the_preview(client, make_user, s
     offered = {t["function"]["name"] for t in model.requests[0]["tools"]}
     assert "place_order" not in offered and not orders(client, user)
     assert any(e["type"] == "preview" for e in events) and "Total ₹343" in text
+    assert model.requests[0]["reasoning_effort"] == "low"
     done = events[-1]["metrics"]
     assert done["mode"] == settings.llm_model and done["cost_usd"] > 0
 
@@ -255,6 +306,19 @@ def test_llm_add_without_a_plate_count_defaults_to_one(client, make_user, say, f
     assert cart(client, user)["items"][0]["quantity"] == 1
     assert any(e["type"] == "preview" for e in events)
     assert "number to change plates" in text
+
+
+def test_named_dish_with_multiple_matches_shows_options_even_when_gemini_is_configured(
+        client, make_user, say, fake_model):
+    model = fake_model(("add_to_cart", {"dish_id": "D0001"}))
+    user = make_user(diet="veg", budget=3000)
+
+    text, _ = say(user, "masala dosa")
+
+    assert "Which one should I add?" in text
+    assert "1." in text and "2." in text
+    assert not cart(client, user)["items"]
+    assert model.requests == []
 
 
 def test_model_outage_falls_back_to_rules_and_logs_reason(client, make_user, say, monkeypatch, caplog):
@@ -282,6 +346,27 @@ def test_model_timeout_falls_back_without_user_notice(client, make_user, say, mo
     assert "Total ₹" in text
     assert not any(e["type"] == "notice" for e in events)
     assert any(e["type"] == "done" and e["metrics"]["mode"] == "rules" for e in events)
+    assert any("timed out after 0.01 seconds" in record.message for record in caplog.records)
+
+
+def test_model_timeout_after_cart_change_does_not_duplicate_add(client, make_user, say, monkeypatch, caplog):
+    import asyncio
+
+    async def add_then_timeout(toolbox, *_args, **_kwargs):
+        await toolbox.call("add_to_cart", {"dish_id": "D0001", "quantity": 1})
+        await asyncio.sleep(0.05)
+
+    monkeypatch.setattr(settings, "llm_api_key", "test-key")
+    monkeypatch.setattr(orchestrator, "LLM_REQUEST_TIMEOUT_SECONDS", 0.01)
+    monkeypatch.setattr(orchestrator.llm, "run", add_then_timeout)
+    user = make_user(diet="veg", budget=2000)
+
+    text, events = say(user, "something spicy")
+
+    items = cart(client, user)["items"]
+    assert len(items) == 1 and items[0]["quantity"] == 1
+    assert "Total ₹" in text
+    assert not any(e["type"] == "notice" for e in events)
     assert any("timed out after 0.01 seconds" in record.message for record in caplog.records)
 
 

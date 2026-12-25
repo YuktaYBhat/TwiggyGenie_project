@@ -26,6 +26,7 @@ UNWANTED = re.compile(r"\b(?:don'?t (?:want|get|add|like)|do not (?:want|get|add
                       r"\s+(?:any |a |the )?(?:" + "|".join(DISH_WORDS) + r")s?\b")
 ORDINALS = {"first": 1, "second": 2, "third": 3, "pehla": 1, "doosra": 2, "1st": 1, "2nd": 2, "3rd": 3}
 SNACKS = {"Peanut Chikki", "Bhel Puri", "Pani Puri", "Sprouts Chaat"}
+SNACK_SEARCH_TERMS = ("chaat", "idli", "puri", "vada", "dosa")
 # Not what someone means by "lunch" or "dinner".
 NOT_A_MEAL = SNACKS | {"Dabeli", "Vada Pav", "Medu Vada"}
 # What to offer, in order, when the named dish can't be served.
@@ -82,6 +83,16 @@ def _best(candidates: list[dict], by: str = "rating") -> list[dict]:
     return result
 
 
+def _choice_options(candidates: list[dict], by: str = "rating") -> list[dict]:
+    result, seen = [], set()
+    for dish in _ranked(candidates, by):
+        key = (base_name(dish["name"]).lower(), dish["restaurant_id"])
+        if key not in seen:
+            seen.add(key)
+            result.append(dish)
+    return result[:3]
+
+
 class Planner:
     def __init__(self, toolbox: Toolbox, state: dict, city: str, diet: str,
                  allergens: list[str], usual: list[dict]):
@@ -122,7 +133,8 @@ class Planner:
                         self._usual, self._from_restaurant):
             reply = await handler(text, facts)
             if reply is not None:
-                if offered is not None and self.state.get("options") is offered:
+                changing_option_quantity = is_quantity_only(text) and facts.quantity is not None
+                if offered is not None and self.state.get("options") is offered and not changing_option_quantity:
                     self.state.pop("options")
                 return reply
         self.state.pop("options", None)
@@ -174,6 +186,10 @@ class Planner:
             (v for k, v in ORDINALS.items() if re.search(rf"\b{k}\b", text)), None)
         if index is None:
             index = next((i for i, o in enumerate(options, 1) if base_name(o["name"]).lower() in text), None)
+        if index is None and is_quantity_only(text) and facts.quantity:
+            self.state["options_qty"] = facts.quantity
+            return (f"Got it, {facts.quantity} plate(s). Which option should I add? "
+                    "Reply with its number.")
         if index is None and re.match(r"(yes|haan|ok|sure)\b", text):
             index = 1
         if index is None or not 1 <= index <= len(options):
@@ -301,6 +317,7 @@ class Planner:
         words = _words_for(text)
         cuisine = next((v for k, v in CUISINES.items() if k != "biryani" and k in text), None)
         dessert = bool(re.search(r"\b(dessert|sweet|meetha|mitha)", text))
+        snacks = bool(re.search(r"\b(snacks?|snaks)\b", text))
         meal = bool(re.search(r"\b(lunch|dinner|meal|khana)\b", text))
         light = bool(re.search(r"\b(light|healthy|halka)\b", text))
         mild = bool(MILD.search(text))
@@ -308,7 +325,7 @@ class Planner:
         quick = bool(re.search(r"\b(quick|fast|jaldi)\b", text))
         breakfast = bool(re.search(r"\b(breakfast|nashta)\b", text))
         cheap = bool(re.search(r"\b(cheap|sasta|budget)\b", text))
-        signal = (words or cuisine or dessert or meal or light or spicy or mild or breakfast or cheap or quick
+        signal = (words or cuisine or dessert or snacks or meal or light or spicy or mild or breakfast or cheap or quick
                   or facts.max_total or facts.max_eta or facts.diet or facts.allergens)
         wants = re.search(r"\b(order|get|want|need|food|something|anything|eat|hungry|meal|lunch|dinner|chahiye|khana|mangwa|suggest)\b", text)
         only_rules = not (words or cuisine or dessert or light or spicy or mild or breakfast or cheap or quick
@@ -342,6 +359,15 @@ class Planner:
             args["max_price"] = facts.max_total // quantity
         if quick:
             args["sort_by"] = "eta"
+        sort_by = "price" if cheap else "rating"
+        if snacks:
+            candidates = []
+            for term in SNACK_SEARCH_TERMS:
+                candidates.extend(await self._search(query=term))
+            options = _choice_options(candidates, sort_by)
+            if options:
+                return self._offer(options, quantity, "Here are three safe snack options:")
+            return "I couldn't find three safe snack options nearby. Would you like another type of food?"
         found = await self._search(**args)
         if not found and light and args.pop("cuisine", None):
             found = await self._search(**args)
@@ -350,16 +376,10 @@ class Planner:
                     [d for d in found if d["cuisine"] != "Desserts"]
 
         if found:
-            sort_by = "price" if cheap else "rating"
-            if "dosa" in words and facts.quantity is None:
-                variants, seen = [], set()
-                for dish in _ranked(found, sort_by):
-                    key = (dish["restaurant_id"], dish["dish_id"])
-                    if key not in seen:
-                        seen.add(key)
-                        variants.append(dish)
-                if len(variants) > 1:
-                    return self._offer(variants, quantity, "I found a few dosa options:")
+            if words and facts.quantity is None:
+                options = _choice_options(found, sort_by)
+                if len(options) > 1:
+                    return self._offer(options, quantity, f"I found a few {words[-1]} options:")
             ranked = _best(found, sort_by)
             # A broad word like "biryani" covering several dishes is ambiguous: ask once.
             if words and len(words) == 1 and words[0] in DISH_WORDS and len(ranked) > 1:

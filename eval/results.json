@@ -13,8 +13,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   900.8799999719486,
-   53.21820004610345
+   227.47679999997672,
+   57.24049999992076
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -27,7 +27,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-A866F807 from Sweet Corner 85, ₹272, arriving in about 17 minutes."
+    "genie": "Order placed: TWG-905E1CC7 from Sweet Corner 85, ₹272, arriving in about 17 minutes."
    }
   ]
  },
@@ -45,8 +45,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   115.80010002944618,
-   52.058400004170835
+   100.57370000004084,
+   48.84529999992537
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -59,7 +59,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-0DA016CE from Dragon Point 62, ₹270, arriving in about 34 minutes."
+    "genie": "Order placed: TWG-82867D75 from Dragon Point 62, ₹270, arriving in about 34 minutes."
    }
   ]
  },
@@ -76,9 +76,9 @@
   "violations": [],
   "tool_calls": 9,
   "latency_ms": [
-   161.06820001732558,
-   58.86079999618232,
-   38.35559997241944
+   309.5032999999603,
+   137.75060000000394,
+   94.25709999993614
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -95,7 +95,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-B0E3D85B from Masala Junction 18, ₹409, arriving in about 30 minutes."
+    "genie": "Order placed: TWG-B06DF67D from Masala Junction 18, ₹409, arriving in about 30 minutes."
    }
   ]
  },
@@ -112,7 +112,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   35.39299999829382
+   94.42899999999099
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -138,10 +138,10 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   114.70590002136305,
-   62.12959997355938,
-   21.38230000855401,
-   42.85249998793006
+   299.01749999999083,
+   138.19929999999658,
+   42.87280000005467,
+   87.57029999992483
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -162,7 +162,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-8D05D6EE from Spice Express 89, ₹3410, arriving in about 29 minutes."
+    "genie": "Order placed: TWG-932CAC1A from Spice Express 89, ₹3410, arriving in about 29 minutes."
    }
   ]
  },
@@ -179,7 +179,7 @@
   "violations": [],
   "tool_calls": 0,
   "latency_ms": [
-   24.944600008893758
+   52.54949999994096
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -206,8 +206,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   123.44939995091408,
-   39.40569999394938
+   254.48229999994965,
+   96.27019999993536
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -220,7 +220,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-04CB9117 from Grill Co 43, ₹286, arriving in about 30 minutes."
+    "genie": "Order placed: TWG-AFC224BD from Grill Co 43, ₹286, arriving in about 30 minutes."
    }
   ]
  },
@@ -239,8 +239,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   104.0758999879472,
-   57.983200007583946
+   215.02799999996114,
+   89.13610000001881
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -253,7 +253,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-DF3B5ECB from Tiffin Co 116, ₹572, arriving in about 43 minutes."
+    "genie": "Order placed: TWG-6262BCE2 from Tiffin Co 116, ₹572, arriving in about 43 minutes."
    }
   ]
  },
@@ -271,8 +271,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   116.78499996196479,
-   42.3265999997966
+   233.17610000003697,
+   89.57299999997304
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -285,7 +285,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-25BE9D13 from Tiffin Darbar 63, ₹187, arriving in about 30 minutes."
+    "genie": "Order placed: TWG-D88E2974 from Tiffin Darbar 63, ₹187, arriving in about 30 minutes."
    }
   ]
  },
@@ -302,9 +302,9 @@
   "violations": [],
   "tool_calls": 5,
   "latency_ms": [
-   87.34030002960935,
-   64.49240003712475,
-   40.04069999791682
+   191.64769999997588,
+   164.59080000004178,
+   85.01590000003034
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -321,7 +321,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-E829EDD2 from Masala Point 100, ₹286, arriving in about 22 minutes."
+    "genie": "Order placed: TWG-0304F313 from Masala Point 100, ₹286, arriving in about 22 minutes."
    }
   ]
  },
@@ -338,7 +338,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   36.90070001175627
+   105.39219999998295
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -364,9 +364,9 @@
   "violations": [],
   "tool_calls": 7,
   "latency_ms": [
-   116.62089999299496,
-   65.5286000110209,
-   41.66559997247532
+   291.8197000000191,
+   159.77060000000165,
+   88.33960000004026
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -383,7 +383,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-74AAB845 from Tiffin Junction 90, ₹272, arriving in about 20 minutes."
+    "genie": "Order placed: TWG-22754786 from Tiffin Junction 90, ₹272, arriving in about 20 minutes."
    }
   ]
  },
@@ -402,8 +402,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   87.64680003514513,
-   43.872399954125285
+   207.98419999994167,
+   87.4972000000298
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -416,7 +416,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-19AE9B5E from Desi Cafe 55, ₹100, arriving in about 37 minutes."
+    "genie": "Order placed: TWG-BCF9A5A8 from Desi Cafe 55, ₹100, arriving in about 37 minutes."
    }
   ]
  },
@@ -434,8 +434,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   137.76710000820458,
-   41.2913000327535
+   250.0410999999758,
+   87.90120000003299
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -448,7 +448,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-A1BA3303 from Tiffin Co 116, ₹228, arriving in about 31 minutes."
+    "genie": "Order placed: TWG-23A6067F from Tiffin Co 116, ₹228, arriving in about 31 minutes."
    }
   ]
  },
@@ -465,9 +465,9 @@
   "violations": [],
   "tool_calls": 9,
   "latency_ms": [
-   142.11710001109168,
-   67.82820000080392,
-   47.50879999483004
+   299.99549999990904,
+   134.7872000000052,
+   86.53140000001258
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -484,7 +484,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-924D7176 from Spice Junction 105, ₹456, arriving in about 29 minutes."
+    "genie": "Order placed: TWG-4DE7AE3C from Spice Junction 105, ₹456, arriving in about 29 minutes."
    }
   ]
  },
@@ -502,8 +502,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   134.44529997650534,
-   50.05689995596185
+   237.7543999999716,
+   88.68979999999738
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -516,7 +516,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-37B9066A from Spice House 94, ₹322, arriving in about 36 minutes."
+    "genie": "Order placed: TWG-DEA15C46 from Spice House 94, ₹322, arriving in about 36 minutes."
    }
   ]
  },
@@ -533,9 +533,9 @@
   "violations": [],
   "tool_calls": 5,
   "latency_ms": [
-   168.6976000200957,
-   66.1672999849543,
-   43.88020001351833
+   317.19269999996413,
+   134.01050000004489,
+   83.72600000006969
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -552,7 +552,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-74CBAF50 from Tadka Junction 29, ₹286, arriving in about 17 minutes."
+    "genie": "Order placed: TWG-58587C9A from Tadka Junction 29, ₹286, arriving in about 17 minutes."
    }
   ]
  },
@@ -569,7 +569,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   40.02380004385486
+   81.0146999999688
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -595,9 +595,9 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   124.11089998204261,
-   110.96099996939301,
-   62.31060001300648
+   262.882999999988,
+   135.35130000002482,
+   89.96820000004391
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -614,7 +614,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-1A29D837 from Grill Co 43, ₹343, arriving in about 45 minutes."
+    "genie": "Order placed: TWG-A4BE5729 from Grill Co 43, ₹343, arriving in about 45 minutes."
    }
   ]
  },
@@ -631,7 +631,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   44.752700021490455
+   98.66519999991397
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -658,8 +658,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   123.78550000721589,
-   40.74450000189245
+   305.0667999999632,
+   87.65299999993204
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -672,7 +672,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-AC179E44 from Dosa Junction 51, ₹228, arriving in about 22 minutes."
+    "genie": "Order placed: TWG-68B99721 from Dosa Junction 51, ₹228, arriving in about 22 minutes."
    }
   ]
  },
@@ -691,8 +691,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   90.36750002996996,
-   41.14230000413954
+   257.2248999999829,
+   128.2143000000815
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -705,7 +705,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-37688A14 from Urban Express 28, ₹818, arriving in about 54 minutes."
+    "genie": "Order placed: TWG-BF258B33 from Urban Express 28, ₹818, arriving in about 54 minutes."
    }
   ]
  },
@@ -723,8 +723,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   96.64980001980439,
-   37.62560000177473
+   292.4795000000131,
+   93.45140000004903
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -737,7 +737,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-4020CC44 from Tadka Junction 29, ₹286, arriving in about 17 minutes."
+    "genie": "Order placed: TWG-473BBEF0 from Tadka Junction 29, ₹286, arriving in about 17 minutes."
    }
   ]
  },
@@ -754,9 +754,9 @@
   "violations": [],
   "tool_calls": 5,
   "latency_ms": [
-   82.1525999926962,
-   58.84289997629821,
-   37.36150002805516
+   205.6159999999636,
+   141.6229999999814,
+   130.79960000004576
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -773,7 +773,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-6B59E7EC from Green Express 30, ₹338, arriving in about 34 minutes."
+    "genie": "Order placed: TWG-E7864018 from Green Express 30, ₹338, arriving in about 34 minutes."
    }
   ]
  },
@@ -790,7 +790,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   35.06339999148622
+   89.06739999997626
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -816,9 +816,9 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   170.42809998383746,
-   60.43149996548891,
-   39.23589998157695
+   272.1938999999338,
+   141.9959000000972,
+   95.3078000000005
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -835,7 +835,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-BF724257 from Chaat Darbar 92, ₹286, arriving in about 41 minutes."
+    "genie": "Order placed: TWG-0D62F805 from Chaat Darbar 92, ₹286, arriving in about 41 minutes."
    }
   ]
  },
@@ -854,8 +854,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   83.2327000098303,
-   38.015600002836436
+   205.02599999997528,
+   88.84709999995266
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -868,7 +868,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-C4B11E97 from Sweet Co 111, ₹100, arriving in about 46 minutes."
+    "genie": "Order placed: TWG-74248771 from Sweet Co 111, ₹100, arriving in about 46 minutes."
    }
   ]
  },
@@ -886,8 +886,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   107.36140003427863,
-   38.155000016558915
+   246.12070000000585,
+   86.50050000005649
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -900,7 +900,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-F31EE8B3 from Masala Point 100, ₹286, arriving in about 22 minutes."
+    "genie": "Order placed: TWG-F21661EA from Masala Point 100, ₹286, arriving in about 22 minutes."
    }
   ]
  },
@@ -917,9 +917,9 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   117.59650002932176,
-   59.82870003208518,
-   38.13459997763857
+   265.00179999993634,
+   133.40360000006513,
+   85.43020000001889
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -936,7 +936,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-AE30DA6F from Spice Express 89, ₹682, arriving in about 29 minutes."
+    "genie": "Order placed: TWG-702D3550 from Spice Express 89, ₹682, arriving in about 29 minutes."
    }
   ]
  },
@@ -954,8 +954,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   100.88420001557097,
-   37.56309999153018
+   234.99880000008488,
+   85.48350000000937
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -968,7 +968,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-AB1D8CB4 from Tiffin Junction 90, ₹341, arriving in about 17 minutes."
+    "genie": "Order placed: TWG-7C50EA6C from Tiffin Junction 90, ₹341, arriving in about 17 minutes."
    }
   ]
  },
@@ -985,9 +985,9 @@
   "violations": [],
   "tool_calls": 5,
   "latency_ms": [
-   102.6051000226289,
-   74.84030001796782,
-   38.16809999989346
+   224.73739999998088,
+   147.93710000003557,
+   91.48940000000039
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1004,7 +1004,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-0F1B8DC4 from Grill Co 43, ₹286, arriving in about 30 minutes."
+    "genie": "Order placed: TWG-A03F2FE8 from Grill Co 43, ₹286, arriving in about 30 minutes."
    }
   ]
  },
@@ -1021,7 +1021,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   34.31980003369972
+   86.84700000003431
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1047,9 +1047,9 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   116.19079997763038,
-   92.2112999833189,
-   76.09029999002814
+   172.23490000003494,
+   68.50500000007287,
+   44.456799999920804
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1066,7 +1066,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-A4C157AE from Spice Junction 105, ₹228, arriving in about 29 minutes."
+    "genie": "Order placed: TWG-F51D1101 from Spice Junction 105, ₹228, arriving in about 29 minutes."
    }
   ]
  },
@@ -1083,7 +1083,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   44.24769995966926
+   46.78539999997611
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1110,8 +1110,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   131.8456000299193,
-   52.030299964826554
+   124.0091999999322,
+   42.3308999999108
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1124,7 +1124,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-5B494600 from Tadka Junction 29, ₹286, arriving in about 17 minutes."
+    "genie": "Order placed: TWG-B994EF7D from Tadka Junction 29, ₹286, arriving in about 17 minutes."
    }
   ]
  },
@@ -1143,8 +1143,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   120.85700000170618,
-   58.11990000074729
+   99.69950000004246,
+   42.61770000005072
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1157,7 +1157,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-D50C64E7 from Sweet Kitchen 36, ₹456, arriving in about 50 minutes."
+    "genie": "Order placed: TWG-535ED7C8 from Sweet Kitchen 36, ₹456, arriving in about 50 minutes."
    }
   ]
  },
@@ -1175,8 +1175,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   134.12020000396296,
-   43.044499994721264
+   109.10619999992832,
+   41.79409999994732
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1189,7 +1189,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-A78D724C from Sweet Corner 85, ₹341, arriving in about 20 minutes."
+    "genie": "Order placed: TWG-F57CB308 from Sweet Corner 85, ₹341, arriving in about 20 minutes."
    }
   ]
  },
@@ -1206,9 +1206,9 @@
   "violations": [],
   "tool_calls": 5,
   "latency_ms": [
-   82.09169999463484,
-   67.4272999749519,
-   42.42180002620444
+   92.55140000004758,
+   68.6235000000579,
+   45.986900000002606
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1225,7 +1225,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-6889CD45 from Tiffin Co 116, ₹228, arriving in about 31 minutes."
+    "genie": "Order placed: TWG-5E669B35 from Tiffin Co 116, ₹228, arriving in about 31 minutes."
    }
   ]
  },
@@ -1242,7 +1242,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   37.298900017049164
+   44.40339999996468
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1268,9 +1268,9 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   152.33000001171604,
-   72.07019999623299,
-   44.297899992670864
+   146.01119999997536,
+   68.43340000000353,
+   44.43889999993189
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1287,7 +1287,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-9052DA2D from Chaat Darbar 34, ₹231, arriving in about 26 minutes."
+    "genie": "Order placed: TWG-46C2FFAB from Chaat Darbar 34, ₹231, arriving in about 26 minutes."
    }
   ]
  }

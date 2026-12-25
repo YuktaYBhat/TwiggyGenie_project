@@ -108,6 +108,9 @@ class Facts:
 def normalise(message: str) -> str:
     text = re.sub(r"\s+", " ", message.lower().replace("’", "'").replace("₹", " rs ")).strip()
     text = text.translate(str.maketrans("०१२३४५६७८९", "0123456789"))
+    for source in ("idlli", "iddalli", "iddali"):
+        text = re.sub(rf"\b{source}\b", "idli", text)
+    text = re.sub(r"\bsnaks\b", "snacks", text)
     for source, target in sorted(_HINDI_TRANSLATIONS.items(), key=lambda pair: -len(pair[0])):
         text = re.sub(rf"(?<!\w){re.escape(source)}(?!\w)", target, text)
     return text

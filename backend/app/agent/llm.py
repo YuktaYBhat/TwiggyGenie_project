@@ -101,9 +101,13 @@ async def run(toolbox: Toolbox, history: list[dict], message: str, context: str,
     reply = ""
     async with httpx.AsyncClient(timeout=60, transport=transport) as client:
         for _ in range(MAX_STEPS):
-            answer = await _stream(client, {
+            payload = {
                 "model": settings.llm_model, "messages": messages, "tools": tools,
-                "stream": True, "stream_options": {"include_usage": True}}, emit, usage)
+                "stream": True, "stream_options": {"include_usage": True},
+            }
+            if "gemini" in settings.llm_model.lower():
+                payload["reasoning_effort"] = "low"
+            answer = await _stream(client, payload, emit, usage)
             messages.append(answer)
             reply += answer["content"]
             if not answer.get("tool_calls"):
