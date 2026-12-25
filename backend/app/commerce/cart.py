@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from sqlalchemy import delete, select
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session, joinedload
 
 from app import guardrails
 from app.core.errors import CommerceError
@@ -17,7 +17,7 @@ MAX_QUANTITY = 50
 def _cart_rows(db: Session, user: User) -> list[CartItem]:
     return list(db.scalars(
         select(CartItem).where(CartItem.user_id == user.id)
-        .options(selectinload(CartItem.dish).selectinload(Dish.restaurant))
+        .options(joinedload(CartItem.dish).joinedload(Dish.restaurant))
         .order_by(CartItem.id)))
 
 
@@ -80,7 +80,9 @@ def add_to_cart(
         raise CommerceError("INVALID_INPUT", "mode must be 'add' or 'set'")
     if quantity < (1 if mode == "add" else 0) or quantity > MAX_QUANTITY:
         raise CommerceError("INVALID_INPUT", f"quantity must be between 1 and {MAX_QUANTITY}")
-    dish = db.get(Dish, str(dish_id).strip().upper())
+    dish = db.scalar(
+        select(Dish).where(Dish.id == str(dish_id).strip().upper())
+        .options(joinedload(Dish.restaurant)))
     if dish is None:
         raise CommerceError("NOT_FOUND", f"No dish {dish_id}", 404)
     rows = _cart_rows(db, user)
@@ -93,7 +95,7 @@ def add_to_cart(
             for row in doomed:
                 db.delete(row)
             db.flush()
-        return view_cart(db, user)
+        return _cart_out(user, [row for row in rows if row not in doomed])
 
     _check_orderable(user, dish.restaurant)
     _check_line(user, dish, diet, exclude_allergens, guest_diet, guest_allergens)
@@ -115,15 +117,18 @@ def add_to_cart(
                                 f"Cart would be ₹{total}, above the ₹{max_total} limit", 409)
     for other in others:
         db.delete(other)
+    rows = [row for row in rows if row not in others]
     if line:
         line.quantity = new_quantity
     else:
-        db.add(CartItem(user_id=user.id, dish_id=dish.id, quantity=new_quantity,
+        line = CartItem(user_id=user.id, dish_id=dish.id, quantity=new_quantity,
                         added_by=added_by, guest_diet=guest_diet,
-                        guest_allergens=guest_allergens or []))
+                        guest_allergens=guest_allergens or [])
+        db.add(line)
     db.flush()
-    db.expire_all()
-    return view_cart(db, db.get(User, user.id))
+    if line not in rows:
+        rows.append(line)
+    return _cart_out(user, rows)
 
 
 def clear_cart(db: Session, user: User) -> None:
