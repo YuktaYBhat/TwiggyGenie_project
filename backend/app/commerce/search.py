@@ -1,8 +1,8 @@
 """Restaurant search and menus, filtered by the user's safety rules."""
 from __future__ import annotations
 
-from sqlalchemy import and_, exists, or_, select
-from sqlalchemy.orm import Session, load_only
+from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload
 
 from app import guardrails
 from app.core.config import settings
@@ -54,64 +54,33 @@ def search_restaurants(
     sort_by: str = "rating", limit: int = 5, dishes_per_restaurant: int = 3,
 ) -> SearchOut:
     effective, avoid = constraints_for(user, strictest_request(diet, veg_only), exclude_allergens)
-    statement = (
-        select(Restaurant, Dish)
-        .join(Dish, Dish.restaurant_id == Restaurant.id)
-        .where(Restaurant.city == user.city)
-        .options(
-            load_only(
-                Restaurant.id, Restaurant.name, Restaurant.city, Restaurant.cuisine,
-                Restaurant.lat, Restaurant.lng, Restaurant.rating, Restaurant.open_hours,
-                Restaurant.is_open, Restaurant.price_band,
-            ),
-            load_only(
-                Dish.id, Dish.restaurant_id, Dish.name, Dish.veg_type, Dish.jain_friendly,
-                Dish.spice_level, Dish.allergens, Dish.price, Dish.prep_minutes, Dish.rating,
-            ),
-        )
-    )
+    statement = select(Restaurant).where(Restaurant.city == user.city).options(
+        selectinload(Restaurant.dishes))
     if cuisine:
         statement = statement.where(Restaurant.cuisine.ilike(cuisine.strip()))
     if min_rating is not None:
         statement = statement.where(Restaurant.rating >= min_rating)
 
     words = (query or "").lower().split()
-    if words:
-        dish_name_match = and_(*(Dish.name.ilike(f"%{word}%") for word in words))
-        restaurant_name_match = Restaurant.name.ilike(f"%{' '.join(words)}%")
-        if len(words) == 1:
-            restaurant_name_match = and_(
-                restaurant_name_match,
-                ~exists(select(Dish.id).where(
-                    Dish.restaurant_id == Restaurant.id,
-                    Dish.name.ilike(f"%{words[0]}%"),
-                )),
-            )
-        statement = statement.where(or_(dish_name_match, restaurant_name_match))
-    if max_price is not None:
-        statement = statement.where(Dish.price <= max_price)
-    if min_spice is not None:
-        statement = statement.where(Dish.spice_level >= min_spice)
-    if max_spice is not None:
-        statement = statement.where(Dish.spice_level <= max_spice)
-
     has_dish_filter = any(v is not None for v in (max_price, max_eta_minutes, min_spice, max_spice))
-    grouped: dict[str, tuple[Restaurant, list[Dish]]] = {}
-    for restaurant, dish in db.execute(statement):
-        grouped.setdefault(restaurant.id, (restaurant, []))[1].append(dish)
-
     found: list[RestaurantOut] = []
-    for restaurant, restaurant_dishes in grouped.values():
+    for restaurant in db.scalars(statement):
         is_open = geo.restaurant_is_open(restaurant)
         if not _deliverable(user, restaurant) or (not is_open and not include_closed):
             continue
         travel = geo.travel_minutes(_origin(user), (restaurant.lat, restaurant.lng))
         # Only a query that is the restaurant's name lists its whole menu.
         name_hit = bool(words) and " ".join(words) in restaurant.name.lower() and (
-            len(words) > 1 or not any(words[0] in d.name.lower() for d in restaurant_dishes))
+            len(words) > 1 or not any(words[0] in d.name.lower() for d in restaurant.dishes))
         matches = []
-        for dish in restaurant_dishes:
+        for dish in restaurant.dishes:
             if words and not name_hit and not all(w in dish.name.lower() for w in words):
+                continue
+            if max_price is not None and dish.price > max_price:
+                continue
+            if min_spice is not None and dish.spice_level < min_spice:
+                continue
+            if max_spice is not None and dish.spice_level > max_spice:
                 continue
             if max_eta_minutes is not None and dish.prep_minutes + travel > max_eta_minutes:
                 continue

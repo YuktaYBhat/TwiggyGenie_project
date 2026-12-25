@@ -27,6 +27,7 @@ _HINDI_TRANSLATIONS = {
     "छह": "six", "सात": "seven", "आठ": "eight", "नौ": "nine", "दस": "ten",
     "मुझे": "i want", "चाहिए": "want", "कुछ": "something", "खाना": "food", "तीखा": "spicy",
     "सस्ता": "cheap", "पनीर": "paneer", "डोसा": "dosa", "बिरयानी": "biryani",
+    "वड़ा": "vada", "वडा": "vada",
     "चिकन": "chicken", "मटन": "mutton", "मछली": "fish", "झींगा": "prawn",
     "इडली": "idli", "एडली": "idli", "सांभर": "sambar", "सांबार": "sambar", "सांबर": "sambar",
     "साम्बार": "sambar", "समोसा": "samosa", "थाली": "thali",

@@ -376,10 +376,11 @@ class Planner:
                     [d for d in found if d["cuisine"] != "Desserts"]
 
         if found:
-            if words and facts.quantity is None:
+            if facts.quantity is None:
                 options = _choice_options(found, sort_by)
                 if len(options) > 1:
-                    return self._offer(options, quantity, f"I found a few {words[-1]} options:")
+                    lead = f"I found a few {words[-1]} options:" if words else "Here are a few options:"
+                    return self._offer(options, quantity, lead)
             ranked = _best(found, sort_by)
             # A broad word like "biryani" covering several dishes is ambiguous: ask once.
             if words and len(words) == 1 and words[0] in DISH_WORDS and len(ranked) > 1:

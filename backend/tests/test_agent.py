@@ -118,6 +118,24 @@ def test_snack_request_offers_three_safe_options(client, make_user, say, message
     assert len(cart(client, user)["items"]) == 1
 
 
+def test_general_request_offers_options_instead_of_adding_first_match(client, make_user, say):
+    user = make_user(diet="veg", city="Mumbai", budget=2000)
+
+    text, _ = say(user, "something spicy")
+
+    options = [line for line in text.splitlines() if line[:2] in ("1.", "2.", "3.")]
+    assert 2 <= len(options) <= 3
+    assert "Which one should I add?" in text
+    assert not cart(client, user)["items"]
+
+    text, _ = say(user, "two")
+    assert "Which option" in text
+    assert not cart(client, user)["items"]
+    say(user, "2")
+    assert len(cart(client, user)["items"]) == 1
+    assert cart(client, user)["items"][0]["quantity"] == 2
+
+
 def test_single_plate_word_is_an_explicit_quantity(client, make_user, say):
     user = make_user()
     text, events = say(user, "one masala dosa")
@@ -137,6 +155,25 @@ def test_hindi_dish_and_plate_count_are_understood(client, make_user, say):
     text, events = say(user, "दो प्लेट")
     assert cart(client, user)["items"][0]["quantity"] == 2
     assert any(e["type"] == "preview" for e in events) and "Reply \"yes\"" in text
+
+
+@pytest.mark.parametrize("message", ["दो प्लेट वडा", "दो प्लेट वड़ा", "2 plate वडा"])
+def test_hindi_vada_request_searches_instead_of_resizing_existing_cart(
+        client, make_user, say, message):
+    user = make_user(diet="veg", city="Bengaluru", budget=3000)
+    seeded = client.post("/api/cart", headers=user, json={"dish_id": "D0001", "quantity": 1})
+    assert seeded.status_code == 200
+    old_dish_id = cart(client, user)["items"][0]["dish_id"]
+
+    _, events = say(user, message)
+
+    searches = [event["args"] for event in events
+                if event["type"] == "tool_call" and event["name"] == "search_restaurants"]
+    assert searches and searches[0]["query"] == "vada"
+    assert cart(client, user)["items"][0]["dish_id"] == old_dish_id
+    assert cart(client, user)["items"][0]["quantity"] == 1
+    assert not any(event["type"] == "tool_call" and event["name"] == "view_cart"
+                   for event in events)
 
 
 def test_hindi_speech_to_text_idli_variant_is_understood(client, make_user, say):
@@ -343,7 +380,8 @@ def test_model_timeout_falls_back_without_user_notice(client, make_user, say, mo
 
     text, events = say(user, "something spicy")
 
-    assert "Total ₹" in text
+    assert "Which one should I add?" in text
+    assert not cart(client, user)["items"]
     assert not any(e["type"] == "notice" for e in events)
     assert any(e["type"] == "done" and e["metrics"]["mode"] == "rules" for e in events)
     assert any("timed out after 0.01 seconds" in record.message for record in caplog.records)

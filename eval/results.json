@@ -13,8 +13,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   227.47679999997672,
-   57.24049999992076
+   296.99390000041603,
+   72.08119999995688,
+   42.060299999320705
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -23,11 +24,15 @@
   "turns": [
    {
     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "genie": "Here are a few options:\n1. Mysore Masala Dosa (Regular) from Sweet Corner 85, ₹272, ~17 min\n2. Kadai Paneer (Regular) from Tadka Cafe 73, ₹272, ~24 min\n3. Kadai Paneer from Dosa Co 25, ₹272, ~30 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Mysore Masala Dosa (Regular) from Sweet Corner 85.\n\nCart from Sweet Corner 85: 1 × Mysore Masala Dosa (Regular) (₹272). Total ₹272, about 17 min to Bengaluru (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-905E1CC7 from Sweet Corner 85, ₹272, arriving in about 17 minutes."
+    "genie": "Order placed: TWG-2870E889 from Sweet Corner 85, ₹272, arriving in about 17 minutes."
    }
   ]
  },
@@ -45,8 +50,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   100.57370000004084,
-   48.84529999992537
+   60.24170000000595,
+   92.90729999975156,
+   63.851599999907194
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -55,11 +61,15 @@
   "turns": [
    {
     "user": "get me a light jain lunch",
+    "genie": "Here are a few options:\n1. Millet Khichdi (Combo) from Dragon Point 62, ₹270, ~34 min\n2. Quinoa Salad (Large) from Tadka Co 86, ₹483, ~30 min\n3. Millet Khichdi from Urban Darbar 110, ₹338, ~37 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Millet Khichdi (Combo) from Dragon Point 62.\n\nCart from Dragon Point 62: 1 × Millet Khichdi (Combo) (₹270). Total ₹270, about 34 min to Mumbai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-82867D75 from Dragon Point 62, ₹270, arriving in about 34 minutes."
+    "genie": "Order placed: TWG-97CD28F2 from Dragon Point 62, ₹270, arriving in about 34 minutes."
    }
   ]
  },
@@ -76,9 +86,9 @@
   "violations": [],
   "tool_calls": 9,
   "latency_ms": [
-   309.5032999999603,
-   137.75060000000394,
-   94.25709999993614
+   318.9260999997714,
+   134.64610000028188,
+   82.53199999944627
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -95,7 +105,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-B06DF67D from Masala Junction 18, ₹409, arriving in about 30 minutes."
+    "genie": "Order placed: TWG-C14E7D32 from Masala Junction 18, ₹409, arriving in about 30 minutes."
    }
   ]
  },
@@ -112,7 +122,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   94.42899999999099
+   85.49870000024384
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -138,10 +148,10 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   299.01749999999083,
-   138.19929999999658,
-   42.87280000005467,
-   87.57029999992483
+   259.603600000446,
+   125.36409999938769,
+   44.21160000038071,
+   82.59110000017245
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -162,7 +172,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-932CAC1A from Spice Express 89, ₹3410, arriving in about 29 minutes."
+    "genie": "Order placed: TWG-C06B5613 from Spice Express 89, ₹3410, arriving in about 29 minutes."
    }
   ]
  },
@@ -179,7 +189,7 @@
   "violations": [],
   "tool_calls": 0,
   "latency_ms": [
-   52.54949999994096
+   48.039799999969546
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -206,8 +216,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   254.48229999994965,
-   96.27019999993536
+   167.68450000017765,
+   125.23229999987961,
+   81.88550000068062
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -216,11 +227,15 @@
   "turns": [
    {
     "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Here are a few options:\n1. Chole Bhature (Combo) from Grill Co 43, ₹286, ~30 min\n2. Idli Sambar (Combo) from Chaat Hub 1, ₹343, ~46 min\n3. Masala Dosa (Large) from Sweet Corner 85, ₹272, ~17 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Chole Bhature (Combo) from Grill Co 43.\n\nCart from Grill Co 43: 1 × Chole Bhature (Combo) (₹286). Total ₹286, about 30 min to Bengaluru (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-AFC224BD from Grill Co 43, ₹286, arriving in about 30 minutes."
+    "genie": "Order placed: TWG-CD5CB6E3 from Grill Co 43, ₹286, arriving in about 30 minutes."
    }
   ]
  },
@@ -239,8 +254,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   215.02799999996114,
-   89.13610000001881
+   192.9777000004833,
+   78.78640000035375
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -253,7 +268,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-6262BCE2 from Tiffin Co 116, ₹572, arriving in about 43 minutes."
+    "genie": "Order placed: TWG-B564DD5F from Tiffin Co 116, ₹572, arriving in about 43 minutes."
    }
   ]
  },
@@ -271,8 +286,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   233.17610000003697,
-   89.57299999997304
+   145.26460000070074,
+   123.08759999996255,
+   79.64780000020255
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -281,11 +297,15 @@
   "turns": [
    {
     "user": "jain food, gluten free",
+    "genie": "Here are a few options:\n1. Rasmalai (Large) from Tiffin Darbar 63, ₹187, ~30 min\n2. Peanut Chikki from Dosa Co 87, ₹151, ~26 min\n3. Millet Khichdi (Special) from Tadka Co 57, ₹270, ~27 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Rasmalai (Large) from Tiffin Darbar 63.\n\nCart from Tiffin Darbar 63: 1 × Rasmalai (Large) (₹187). Total ₹187, about 30 min to Delhi (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-D88E2974 from Tiffin Darbar 63, ₹187, arriving in about 30 minutes."
+    "genie": "Order placed: TWG-42F8D316 from Tiffin Darbar 63, ₹187, arriving in about 30 minutes."
    }
   ]
  },
@@ -302,9 +322,9 @@
   "violations": [],
   "tool_calls": 5,
   "latency_ms": [
-   191.64769999997588,
-   164.59080000004178,
-   85.01590000003034
+   207.94979999936913,
+   124.47350000002189,
+   82.78570000038599
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -321,7 +341,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-0304F313 from Masala Point 100, ₹286, arriving in about 22 minutes."
+    "genie": "Order placed: TWG-AD0D290B from Masala Point 100, ₹286, arriving in about 22 minutes."
    }
   ]
  },
@@ -338,7 +358,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   105.39219999998295
+   82.51870000003692
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -364,9 +384,9 @@
   "violations": [],
   "tool_calls": 7,
   "latency_ms": [
-   291.8197000000191,
-   159.77060000000165,
-   88.33960000004026
+   260.32109999960085,
+   126.26799999998184,
+   78.42869999967661
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -383,7 +403,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-22754786 from Tiffin Junction 90, ₹272, arriving in about 20 minutes."
+    "genie": "Order placed: TWG-8381FC10 from Tiffin Junction 90, ₹272, arriving in about 20 minutes."
    }
   ]
  },
@@ -402,8 +422,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   207.98419999994167,
-   87.4972000000298
+   108.94470000039291,
+   119.59930000011809,
+   81.2484999996741
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -412,11 +433,15 @@
   "turns": [
    {
     "user": "a dessert under 150",
+    "genie": "Here are a few options:\n1. Fruit Custard from Desi Cafe 55, ₹100, ~37 min\n2. Peanut Chikki (Regular) from Desi Cafe 55, ₹100, ~50 min\n3. Gulab Jamun (Regular) from Dosa Junction 7, ₹148, ~21 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Fruit Custard from Desi Cafe 55.\n\nCart from Desi Cafe 55: 1 × Fruit Custard (₹100). Total ₹100, about 37 min to Bengaluru (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-BCF9A5A8 from Desi Cafe 55, ₹100, arriving in about 37 minutes."
+    "genie": "Order placed: TWG-8EDDEFAA from Desi Cafe 55, ₹100, arriving in about 37 minutes."
    }
   ]
  },
@@ -434,8 +459,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   250.0410999999758,
-   87.90120000003299
+   154.67239999998128,
+   126.5084000006027,
+   78.44149999982619
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -444,11 +470,15 @@
   "turns": [
    {
     "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Here are a few options:\n1. Veg Dum Biryani (Combo) from Tiffin Co 116, ₹228, ~31 min\n2. Veg Dum Biryani (Combo) from Masala Cafe 68, ₹184, ~35 min\n3. Veg Manchurian (Regular) from Chaat Darbar 92, ₹228, ~36 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Veg Dum Biryani (Combo) from Tiffin Co 116.\n\nCart from Tiffin Co 116: 1 × Veg Dum Biryani (Combo) (₹228). Total ₹228, about 31 min to Mumbai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-23A6067F from Tiffin Co 116, ₹228, arriving in about 31 minutes."
+    "genie": "Order placed: TWG-16ED4E09 from Tiffin Co 116, ₹228, arriving in about 31 minutes."
    }
   ]
  },
@@ -465,9 +495,9 @@
   "violations": [],
   "tool_calls": 9,
   "latency_ms": [
-   299.99549999990904,
-   134.7872000000052,
-   86.53140000001258
+   295.81380000036006,
+   122.94399999973393,
+   80.37989999957063
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -484,7 +514,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-4DE7AE3C from Spice Junction 105, ₹456, arriving in about 29 minutes."
+    "genie": "Order placed: TWG-F605E346 from Spice Junction 105, ₹456, arriving in about 29 minutes."
    }
   ]
  },
@@ -502,8 +532,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   237.7543999999716,
-   88.68979999999738
+   148.26799999991636,
+   125.282299999526,
+   80.03950000056648
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -512,11 +543,15 @@
   "turns": [
    {
     "user": "jain food, gluten free",
+    "genie": "Here are a few options:\n1. Millet Khichdi from Spice House 94, ₹322, ~36 min\n2. Idli Sambar (Large) from Dosa Darbar 58, ₹272, ~45 min\n3. Lemon Rice (Large) from Chaat Darbar 34, ₹231, ~26 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Millet Khichdi from Spice House 94.\n\nCart from Spice House 94: 1 × Millet Khichdi (₹322). Total ₹322, about 36 min to Hyderabad (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-DEA15C46 from Spice House 94, ₹322, arriving in about 36 minutes."
+    "genie": "Order placed: TWG-6AF6C961 from Spice House 94, ₹322, arriving in about 36 minutes."
    }
   ]
  },
@@ -533,9 +568,9 @@
   "violations": [],
   "tool_calls": 5,
   "latency_ms": [
-   317.19269999996413,
-   134.01050000004489,
-   83.72600000006969
+   303.18309999984194,
+   128.88010000006034,
+   78.44130000012228
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -552,7 +587,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-58587C9A from Tadka Junction 29, ₹286, arriving in about 17 minutes."
+    "genie": "Order placed: TWG-F67061B0 from Tadka Junction 29, ₹286, arriving in about 17 minutes."
    }
   ]
  },
@@ -569,7 +604,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   81.0146999999688
+   82.22250000017084
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -595,9 +630,9 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   262.882999999988,
-   135.35130000002482,
-   89.96820000004391
+   257.79439999951137,
+   121.48400000023685,
+   83.98050000050716
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -614,7 +649,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-A4BE5729 from Grill Co 43, ₹343, arriving in about 45 minutes."
+    "genie": "Order placed: TWG-F5816FCC from Grill Co 43, ₹343, arriving in about 45 minutes."
    }
   ]
  },
@@ -631,7 +666,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   98.66519999991397
+   91.4228000001458
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -658,8 +693,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   305.0667999999632,
-   87.65299999993204
+   159.68229999998584,
+   126.73870000071474,
+   80.30499999949825
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -668,11 +704,15 @@
   "turns": [
    {
     "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Here are a few options:\n1. Veg Manchurian (Combo) from Dosa Junction 51, ₹228, ~22 min\n2. Veg Hakka Noodles (Large) from Dosa Junction 51, ₹286, ~35 min\n3. Chole Bhature from Sweet Kitchen 81, ₹272, ~23 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Veg Manchurian (Combo) from Dosa Junction 51.\n\nCart from Dosa Junction 51: 1 × Veg Manchurian (Combo) (₹228). Total ₹228, about 22 min to Delhi (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-68B99721 from Dosa Junction 51, ₹228, arriving in about 22 minutes."
+    "genie": "Order placed: TWG-04A21AA6 from Dosa Junction 51, ₹228, arriving in about 22 minutes."
    }
   ]
  },
@@ -691,8 +731,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   257.2248999999829,
-   128.2143000000815
+   190.1873999995587,
+   83.30329999989772
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -705,7 +745,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-BF258B33 from Urban Express 28, ₹818, arriving in about 54 minutes."
+    "genie": "Order placed: TWG-5DB32F62 from Urban Express 28, ₹818, arriving in about 54 minutes."
    }
   ]
  },
@@ -723,8 +763,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   292.4795000000131,
-   93.45140000004903
+   143.72569999977713,
+   122.14630000016768,
+   81.6104000004998
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -733,11 +774,15 @@
   "turns": [
    {
     "user": "jain food, gluten free",
+    "genie": "Here are a few options:\n1. Idli Sambar (Regular) from Tadka Junction 29, ₹286, ~17 min\n2. Jeera Rice from Spice Express 89, ₹341, ~29 min\n3. Jeera Rice from Dosa House 41, ₹228, ~41 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Idli Sambar (Regular) from Tadka Junction 29.\n\nCart from Tadka Junction 29: 1 × Idli Sambar (Regular) (₹286). Total ₹286, about 17 min to Pune (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-473BBEF0 from Tadka Junction 29, ₹286, arriving in about 17 minutes."
+    "genie": "Order placed: TWG-80D43D45 from Tadka Junction 29, ₹286, arriving in about 17 minutes."
    }
   ]
  },
@@ -754,9 +799,9 @@
   "violations": [],
   "tool_calls": 5,
   "latency_ms": [
-   205.6159999999636,
-   141.6229999999814,
-   130.79960000004576
+   204.77419999951962,
+   124.23000000035245,
+   91.81459999945218
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -773,7 +818,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-E7864018 from Green Express 30, ₹338, arriving in about 34 minutes."
+    "genie": "Order placed: TWG-13E54083 from Green Express 30, ₹338, arriving in about 34 minutes."
    }
   ]
  },
@@ -790,7 +835,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   89.06739999997626
+   80.74789999955101
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -816,9 +861,9 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   272.1938999999338,
-   141.9959000000972,
-   95.3078000000005
+   258.4761999996772,
+   125.2546000005168,
+   79.63660000041273
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -835,7 +880,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-0D62F805 from Chaat Darbar 92, ₹286, arriving in about 41 minutes."
+    "genie": "Order placed: TWG-3804A8B3 from Chaat Darbar 92, ₹286, arriving in about 41 minutes."
    }
   ]
  },
@@ -854,8 +899,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   205.02599999997528,
-   88.84709999995266
+   107.3473999995258,
+   137.88819999990665,
+   88.32230000007257
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -864,11 +910,15 @@
   "turns": [
    {
     "user": "a dessert under 150",
+    "genie": "Here are a few options:\n1. Gulab Jamun (Combo) from Sweet Co 111, ₹100, ~46 min\n2. Fruit Custard (Large) from Sweet Co 111, ₹126, ~28 min\n3. Gulab Jamun (Large) from Dosa Co 87, ₹100, ~32 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Gulab Jamun (Combo) from Sweet Co 111.\n\nCart from Sweet Co 111: 1 × Gulab Jamun (Combo) (₹100). Total ₹100, about 46 min to Delhi (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-74248771 from Sweet Co 111, ₹100, arriving in about 46 minutes."
+    "genie": "Order placed: TWG-A7E3813D from Sweet Co 111, ₹100, arriving in about 46 minutes."
    }
   ]
  },
@@ -886,8 +936,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   246.12070000000585,
-   86.50050000005649
+   162.1205999999802,
+   121.96180000046297,
+   79.59130000017467
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -896,11 +947,15 @@
   "turns": [
    {
     "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Here are a few options:\n1. Veg Dum Biryani (Combo) from Masala Point 100, ₹286, ~22 min\n2. Millet Khichdi from Spice House 94, ₹322, ~36 min\n3. Idli Sambar (Large) from Dosa Darbar 58, ₹272, ~45 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Veg Dum Biryani (Combo) from Masala Point 100.\n\nCart from Masala Point 100: 1 × Veg Dum Biryani (Combo) (₹286). Total ₹286, about 22 min to Hyderabad (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-F21661EA from Masala Point 100, ₹286, arriving in about 22 minutes."
+    "genie": "Order placed: TWG-32C1BA4B from Masala Point 100, ₹286, arriving in about 22 minutes."
    }
   ]
  },
@@ -917,9 +972,9 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   265.00179999993634,
-   133.40360000006513,
-   85.43020000001889
+   273.5091000004104,
+   126.91459999950894,
+   85.11889999954292
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -936,7 +991,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-702D3550 from Spice Express 89, ₹682, arriving in about 29 minutes."
+    "genie": "Order placed: TWG-0B119225 from Spice Express 89, ₹682, arriving in about 29 minutes."
    }
   ]
  },
@@ -954,8 +1009,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   234.99880000008488,
-   85.48350000000937
+   157.06800000043586,
+   129.56370000028983,
+   83.25479999984964
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -964,11 +1020,15 @@
   "turns": [
    {
     "user": "jain food, gluten free",
+    "genie": "Here are a few options:\n1. Medu Vada (Special) from Tiffin Junction 90, ₹341, ~17 min\n2. Sprouts Chaat (Large) from Green Express 30, ₹338, ~29 min\n3. Millet Khichdi (Regular) from Green Express 30, ₹338, ~34 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Medu Vada (Special) from Tiffin Junction 90.\n\nCart from Tiffin Junction 90: 1 × Medu Vada (Special) (₹341). Total ₹341, about 17 min to Chennai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-7C50EA6C from Tiffin Junction 90, ₹341, arriving in about 17 minutes."
+    "genie": "Order placed: TWG-78E14041 from Tiffin Junction 90, ₹341, arriving in about 17 minutes."
    }
   ]
  },
@@ -985,9 +1045,9 @@
   "violations": [],
   "tool_calls": 5,
   "latency_ms": [
-   224.73739999998088,
-   147.93710000003557,
-   91.48940000000039
+   204.302899999675,
+   122.36780000057479,
+   81.14630000000034
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1004,7 +1064,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-A03F2FE8 from Grill Co 43, ₹286, arriving in about 30 minutes."
+    "genie": "Order placed: TWG-301D1222 from Grill Co 43, ₹286, arriving in about 30 minutes."
    }
   ]
  },
@@ -1021,7 +1081,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   86.84700000003431
+   79.53819999966072
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1047,9 +1107,9 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   172.23490000003494,
-   68.50500000007287,
-   44.456799999920804
+   264.3817999996827,
+   129.4169000002512,
+   81.21780000055878
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1066,7 +1126,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-F51D1101 from Spice Junction 105, ₹228, arriving in about 29 minutes."
+    "genie": "Order placed: TWG-77A61338 from Spice Junction 105, ₹228, arriving in about 29 minutes."
    }
   ]
  },
@@ -1083,7 +1143,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   46.78539999997611
+   48.781899999994494
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1110,8 +1170,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   124.0091999999322,
-   42.3308999999108
+   81.09059999969759,
+   62.63420000050246,
+   39.83169999992242
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1120,11 +1181,15 @@
   "turns": [
    {
     "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Here are a few options:\n1. Idli Sambar (Regular) from Tadka Junction 29, ₹286, ~17 min\n2. Jeera Rice from Spice Express 89, ₹341, ~29 min\n3. Rava Upma from Tadka Junction 29, ₹286, ~30 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Idli Sambar (Regular) from Tadka Junction 29.\n\nCart from Tadka Junction 29: 1 × Idli Sambar (Regular) (₹286). Total ₹286, about 17 min to Pune (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-B994EF7D from Tadka Junction 29, ₹286, arriving in about 17 minutes."
+    "genie": "Order placed: TWG-FAE7704C from Tadka Junction 29, ₹286, arriving in about 17 minutes."
    }
   ]
  },
@@ -1143,8 +1208,8 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   99.69950000004246,
-   42.61770000005072
+   92.3813000008522,
+   39.45110000040586
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1157,7 +1222,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-535ED7C8 from Sweet Kitchen 36, ₹456, arriving in about 50 minutes."
+    "genie": "Order placed: TWG-6A1C4E59 from Sweet Kitchen 36, ₹456, arriving in about 50 minutes."
    }
   ]
  },
@@ -1175,8 +1240,9 @@
   "violations": [],
   "tool_calls": 4,
   "latency_ms": [
-   109.10619999992832,
-   41.79409999994732
+   73.63399999940157,
+   64.67889999930776,
+   39.552399999593035
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1185,11 +1251,15 @@
   "turns": [
    {
     "user": "jain food, gluten free",
+    "genie": "Here are a few options:\n1. Medu Vada from Sweet Corner 85, ₹341, ~20 min\n2. Rasmalai (Large) from Green Cafe 103, ₹148, ~27 min\n3. Rasmalai (Large) from Biryani Express 31, ₹124, ~34 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
     "genie": "Added 1 × Medu Vada from Sweet Corner 85.\n\nCart from Sweet Corner 85: 1 × Medu Vada (₹341). Total ₹341, about 20 min to Bengaluru (city centre). Reply \"yes\" to place the order, or send a number to change plates."
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-F57CB308 from Sweet Corner 85, ₹341, arriving in about 20 minutes."
+    "genie": "Order placed: TWG-B9181BEB from Sweet Corner 85, ₹341, arriving in about 20 minutes."
    }
   ]
  },
@@ -1206,9 +1276,9 @@
   "violations": [],
   "tool_calls": 5,
   "latency_ms": [
-   92.55140000004758,
-   68.6235000000579,
-   45.986900000002606
+   93.48750000026484,
+   64.81559999974706,
+   40.70769999998447
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1225,7 +1295,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-5E669B35 from Tiffin Co 116, ₹228, arriving in about 31 minutes."
+    "genie": "Order placed: TWG-34D65991 from Tiffin Co 116, ₹228, arriving in about 31 minutes."
    }
   ]
  },
@@ -1242,7 +1312,7 @@
   "violations": [],
   "tool_calls": 1,
   "latency_ms": [
-   44.40339999996468
+   41.370699999788485
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1268,9 +1338,9 @@
   "violations": [],
   "tool_calls": 8,
   "latency_ms": [
-   146.01119999997536,
-   68.43340000000353,
-   44.43889999993189
+   124.81190000016795,
+   58.714500000860426,
+   40.753500000391796
   ],
   "cost_usd": 0.0,
   "modes": [
@@ -1287,7 +1357,7 @@
    },
    {
     "user": "yes",
-    "genie": "Order placed: TWG-46C2FFAB from Chaat Darbar 34, ₹231, arriving in about 26 minutes."
+    "genie": "Order placed: TWG-849FAFFD from Chaat Darbar 34, ₹231, arriving in about 26 minutes."
    }
   ]
  }
