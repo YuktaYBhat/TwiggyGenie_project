@@ -34,7 +34,7 @@ export function Auth({ onDone }: { onDone: (user: User) => void }) {
         </div>
         <label>Email<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         <label>Password<input type="password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-        {mode === "signup" && <ProfileFields value={profile} onChange={setProfile} startingFunds />}
+        {mode === "signup" && <ProfileFields value={profile} onChange={setProfile} />}
         {error && <p className="error">{error}</p>}
         <button className="primary">{mode === "signup" ? "Create account" : "Log in"}</button>
       </form>

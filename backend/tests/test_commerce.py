@@ -34,35 +34,28 @@ def test_mcp_needs_a_valid_token(client):
 
 def test_full_order_flow(client, mcp_call, make_user):
     user = make_user()
-    initial_balance = 5000
     data = preview(mcp_call, user)
     ok, order = mcp_call(user, "place_order", {"confirmation_id": data["confirmation_id"]})
     assert ok and order["status"] == "PLACED" and order["total"] == 343
-    assert client.get("/api/me", headers=user).json()["wallet_balance"] == initial_balance - order["total"]
     assert mcp_call(user, "view_cart")[1]["items"] == []
     assert mcp_call(user, "track_order")[1]["order_id"] == order["order_id"]
 
-def test_demo_wallet_refunds_cancelled_order(client, mcp_call, make_user):
+def test_cancelled_order_changes_status_without_payment_refund(client, mcp_call, make_user):
     user = make_user()
     data = preview(mcp_call, user)
     order_id = mcp_call(user, "place_order", {"confirmation_id": data["confirmation_id"]})[1]["order_id"]
-    charged_balance = client.get("/api/me", headers=user).json()["wallet_balance"]
     cancelled = client.post(f"/api/orders/{order_id}/cancel", headers=user)
     assert cancelled.status_code == 200 and cancelled.json()["status"] == "CANCELLED"
-    assert client.get("/api/me", headers=user).json()["wallet_balance"] == charged_balance + cancelled.json()["total"]
     assert client.post(f"/api/orders/{order_id}/cancel", headers=user).status_code == 409
-    assert client.get("/api/me", headers=user).json()["wallet_balance"] == 5000
 
-
-def test_insufficient_demo_balance_does_not_place_order(client, mcp_call, make_user):
-    user = make_user()
+def test_order_can_exceed_food_budget_without_payment_balance(client, mcp_call, make_user):
+    user = make_user(budget=500)
     data = preview(mcp_call, user, quantity=20)
-    response_ok, result = mcp_call(user, "place_order", {
+    response_ok, order = mcp_call(user, "place_order", {
         "confirmation_id": data["confirmation_id"], "acknowledge_large_order": True,
     })
-    assert not response_ok and "INSUFFICIENT_FUNDS" in str(result)
-    assert client.get("/api/orders", headers=user).json() == []
-    assert client.get("/api/me", headers=user).json()["wallet_balance"] == 5000
+    assert response_ok and order["total"] > 500
+    assert client.get("/api/orders", headers=user).json()[0]["total"] == order["total"]
 
 
 @pytest.mark.parametrize("bad_id", ["", "conf_made_up", "yes"])
@@ -172,7 +165,6 @@ def test_lifecycle_and_cancel_rules(client, mcp_call, make_user):
     assert [h["status"] for h in order["history"]] == ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY"]
     ok, error = mcp_call(user, "cancel_order", {"order_id": order_id})
     assert not ok and "CANNOT_CANCEL" in error
-    assert client.get("/api/me", headers=user).json()["wallet_balance"] == 5000 - order["total"]
 
 
 def test_eta_is_prep_plus_travel(mcp_call, make_user):
@@ -186,7 +178,7 @@ def test_signup_login_and_profile(client):
             "city": "bangalore", "address": "12 MG Road", "budget": 1200}
     created = client.post("/api/auth/signup", json=body)
     assert created.status_code == 201 and created.json()["user"]["allergens"] == ["peanut", "tree_nut"]
-    assert created.json()["user"]["wallet_balance"] == 1200
+    assert "wallet_balance" not in created.json()["user"]
     assert client.post("/api/auth/signup", json=body).status_code == 409
     assert client.post("/api/auth/login", json={"email": body["email"], "password": "wrong-pass"}).status_code == 401
     token = client.post("/api/auth/login", json=body).json()["token"]
@@ -195,25 +187,11 @@ def test_signup_login_and_profile(client):
         "/api/me", json={"budget": 700, "wallet_balance": 999999}, headers=headers,
     )
     assert updated_profile.json()["budget"] == 700
-    assert updated_profile.json()["wallet_balance"] == 1200
-    added = client.post("/api/me/wallet/add", json={"amount": 350}, headers=headers)
-    assert added.status_code == 200 and added.json()["wallet_balance"] == 1550
-    assert client.get("/api/me", headers=headers).json()["wallet_balance"] == 1550
+    assert "wallet_balance" not in updated_profile.json()
+    assert client.post("/api/me/wallet/add", json={"amount": 350}, headers=headers).status_code == 405
+    assert "wallet_balance" not in client.get("/api/me", headers=headers).json()
     assert client.post("/api/auth/logout", headers=headers).status_code == 200
     assert client.get("/api/me", headers=headers).status_code == 401
-
-
-def test_wallet_add_rejects_zero_and_balance_over_limit(client):
-    created = client.post("/api/auth/signup", json={
-        "email": "wallet-limit@example.com", "password": "correct-horse", "budget": 100_000,
-    })
-    headers = {"Authorization": f"Bearer {created.json()['token']}"}
-    assert client.post("/api/me/wallet/add", json={"amount": 0}, headers=headers).status_code == 422
-    topped_up = client.post("/api/me/wallet/add", json={"amount": 900_000}, headers=headers)
-    assert topped_up.status_code == 200 and topped_up.json()["wallet_balance"] == 1_000_000
-    too_much = client.post("/api/me/wallet/add", json={"amount": 1}, headers=headers)
-    assert too_much.status_code == 409
-    assert client.get("/api/me", headers=headers).json()["wallet_balance"] == 1_000_000
 
 
 def test_all_eight_tools_have_typed_schemas(client, make_user):

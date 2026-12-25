@@ -16,19 +16,11 @@ export function App() {
   const [editing, setEditing] = useState<ProfileForm>();
   const [profileError, setProfileError] = useState("");
   const [savingProfile, setSavingProfile] = useState(false);
-  const [fundAmount, setFundAmount] = useState("");
-  const [fundError, setFundError] = useState("");
-  const [addingFunds, setAddingFunds] = useState(false);
 
   const refresh = useCallback(() => {
     api<Order[]>("/orders").then(setOrders).catch(() => {});
     api<Cart>("/cart").then(setCart).catch(() => {});
   }, []);
-  const refreshAfterOrder = useCallback(() => {
-    refresh();
-    api<User>("/me").then(setUser).catch(() => {});
-  }, [refresh]);
-
   useEffect(() => {
     if (getToken()) api<User>("/me").then(setUser).catch(() => setToken("")).finally(() => setLoading(false));
   }, []);
@@ -68,33 +60,12 @@ export function App() {
     }
   }
 
-  async function addDemoFunds() {
-    const amount = Number(fundAmount);
-    if (!Number.isSafeInteger(amount) || amount <= 0) {
-      setFundError("Enter a whole amount greater than zero.");
-      return;
-    }
-    setFundError("");
-    setAddingFunds(true);
-    try {
-      setUser(await api<User>("/me/wallet/add", "POST", { amount }));
-      setFundAmount("");
-    } catch (error) {
-      setFundError((error as Error).message);
-    } finally {
-      setAddingFunds(false);
-    }
-  }
-
-  const money = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
-
   return (
     <div className="app">
       <header>
         <h1>Twiggy <span>Genie</span></h1>
         <div>
           <span className="muted">{user.name} · {user.city} · {user.diet}{user.allergens.length ? ` · no ${user.allergens.join(", ")}` : ""}</span>
-          <span className="wallet-badge" title="Demo balance; no real money is used">{money(user.wallet_balance)} demo balance</span>
           <button onClick={() => setEditing({ ...user, allergens: user.allergens.join(", ") })}>Profile</button>
           <button onClick={async () => { await api("/auth/logout", "POST").catch(() => {}); setToken(""); setUser(undefined); }}>Log out</button>
         </div>
@@ -107,18 +78,6 @@ export function App() {
               <button type="button" aria-label="Close profile" onClick={() => setEditing(undefined)}>×</button>
             </div>
             <p className="profile-account"><span>Account</span><strong>{user.email || "Guest account"}</strong></p>
-            <p className="profile-account"><span>Demo wallet balance</span><strong>{money(user.wallet_balance)}</strong></p>
-            <div className="wallet-funding">
-              <label>Add demo funds (₹)
-                <input type="number" min={1} max={1000000} step={1} value={fundAmount}
-                  onChange={(e) => setFundAmount(e.target.value)} placeholder="Enter an amount" />
-              </label>
-              <button type="button" disabled={addingFunds || !fundAmount} onClick={() => void addDemoFunds()}>
-                {addingFunds ? "Adding…" : "Add demo funds"}
-              </button>
-              {fundError && <p className="error">{fundError}</p>}
-              <small>Adding funds updates your saved demo balance; it does not charge you.</small>
-            </div>
             <ProfileFields value={editing} onChange={setEditing} />
             {profileError && <p className="error">{profileError}</p>}
             <div className="actions profile-actions">
@@ -129,8 +88,8 @@ export function App() {
         </div>
       )}
       <div className="layout">
-        <Chat onCart={setCart} onOrderChange={refreshAfterOrder} />
-        <Sidebar cart={cart} orders={orders} onCart={setCart} refresh={refresh} onWalletChange={refreshAfterOrder} />
+        <Chat onCart={setCart} onOrderChange={refresh} />
+        <Sidebar cart={cart} orders={orders} onCart={setCart} refresh={refresh} />
       </div>
     </div>
   );

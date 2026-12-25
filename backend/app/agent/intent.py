@@ -35,12 +35,42 @@ _HINDI_TRANSLATIONS = {
     "हाँ": "haan", "हां": "haan", "जी": "ji", "नहीं": "nahi", "मूंगफली": "peanut",
     "प्लेट": "plate",
     "दूध": "milk", "मक्खन": "butter",
+    "मूंगफली से एलर्जी है": "allergic to peanut",
+    "मूंगफली से एलर्जी": "allergic to peanut",
+    "मूंगफली के बिना": "without peanut",
+    "दूध से एलर्जी है": "allergic to dairy",
+    "दूध से एलर्जी": "allergic to dairy",
+    "दूध के बिना": "without dairy",
+    "ग्लूटेन से एलर्जी है": "allergic to gluten",
+    "ग्लूटेन से एलर्जी": "allergic to gluten",
+    "ग्लूटेन के बिना": "without gluten",
+    "सोया से एलर्जी है": "allergic to soy",
+    "सोया से एलर्जी": "allergic to soy",
+    "सोया के बिना": "without soy",
+    "अंडे से एलर्जी है": "allergic to egg",
+    "अंडे से एलर्जी": "allergic to egg",
+    "अंडे के बिना": "without egg",
+    "ट्री नट्स से एलर्जी है": "allergic to tree nuts",
+    "ट्री नट्स से एलर्जी": "allergic to tree nuts",
+    "ड्राई फ्रूट से एलर्जी है": "allergic to tree nuts",
+    "ड्राई फ्रूट के बिना": "without tree nuts",
+    "बादाम से एलर्जी है": "allergic to tree nuts",
+    "काजू से एलर्जी है": "allergic to tree nuts",
+    "अखरोट से एलर्जी है": "allergic to tree nuts",
+    "मूंगफली": "peanut", "मूंगफली का": "peanut",
+    "दूध": "milk", "दूध का": "milk",
+    "ग्लूटेन": "gluten", "गेहूं": "gluten", "गेहूँ": "gluten",
+    "सोया": "soy", "सोयाबीन": "soybean",
+    "अंडा": "egg", "अंडे": "egg",
+    "ट्री नट्स": "tree nuts", "ड्राई फ्रूट": "tree nuts", "सूखे मेवे": "tree nuts",
+    "मेवे": "tree nuts", "बादाम": "tree nuts", "काजू": "tree nuts", "अखरोट": "tree nuts",
+    "से एलर्जी है": " allergy", "से एलर्जी": " allergy",
 }
 # Words that can safely be read as an allergy when said after "no", "without", etc.
 _ALLERGY_WORDS = (
     "tree nuts?", "peanuts?", "groundnuts?", "nuts?", "dairy", "milk", "lactose", "gluten",
     "wheat", "soya?", "eggs?", "shell ?fish", "prawns?", "shrimp", "crab", "sesame", "fish",
-    "cashews?", "almonds?",
+    "cashews?", "almonds?", "soybean",
 )
 _A = "(?:" + "|".join(_ALLERGY_WORDS) + ")"
 _ALLERGY_PATTERNS = (
@@ -49,6 +79,7 @@ _ALLERGY_PATTERNS = (
     rf"\b({_A})\s+se\s+allergy",
     rf"((?:\b{_A}\b(?:\s*(?:,|and|or|aur|&|also)\s*)+)+{_A})[\s-]*(?:free|allergy|allergies|allergic|intoleran)",
     rf"\b(?:allergic|allergy|intolerant) to (?:both )?((?:{_A}(?:\s*(?:,|and also|and|or|aur|&|also)\s*)?)+)",
+    rf"\b(?:without|allergic to|allergy to)\s+((?:{_A}|tree nuts?)(?:\s*(?:,|and|or|aur|&)\s*(?:{_A}|tree nuts?))*)",
 )
 _YES = re.compile(
     r"^(?:(?:yes|y|yeah|yep|yup|sure|ok(?:ay)?|haan?|ha|ji)[,!. ]*)?"
@@ -89,6 +120,12 @@ def is_yes(message: str) -> bool:
 
 def is_no(message: str) -> bool:
     return bool(_NO.match(normalise(message)))
+
+
+def is_quantity_only(message: str) -> bool:
+    text = normalise(message).strip(" .,!?")
+    count_words = "|".join(re.escape(word) for word in _NUMBER_WORDS)
+    return bool(re.fullmatch(rf"(?:\d{{1,2}}|{count_words})(?:\s*(?:plates?|portions?))?", text))
 
 
 def _allergens(text: str) -> list[str]:

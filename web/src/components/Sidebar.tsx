@@ -6,9 +6,8 @@ const STEPS = ["PLACED", "ACCEPTED", "PREPARING", "OUT_FOR_DELIVERY", "DELIVERED
 const label = (s: string) => s.replace(/_/g, " ").toLowerCase();
 interface GroupGuestStatus { friend: string; submitted: boolean; item_count: number }
 
-export function Sidebar({ cart, orders, onCart, refresh, onWalletChange }: {
+export function Sidebar({ cart, orders, onCart, refresh }: {
   cart?: Cart; orders: Order[]; onCart: (c: Cart) => void; refresh: () => void;
-  onWalletChange: () => void;
 }) {
   const [link, setLink] = useState("");
   const [groupCode, setGroupCode] = useState("");
@@ -89,12 +88,10 @@ export function Sidebar({ cart, orders, onCart, refresh, onWalletChange }: {
                 {STEPS.map((s, i) => <i key={s} className={i <= STEPS.indexOf(o.status) ? "done" : ""} />)}
               </div>
             )}
-            <small>{o.status === "CANCELLED" ? "Refunded to demo balance" : "Charged to demo balance"}</small>
             {o.can_cancel && <button onClick={run(async () => {
               await api(`/orders/${o.order_id}/cancel`, "POST");
               refresh();
-              onWalletChange();
-            })}>Cancel order · refund</button>}
+            })}>Cancel order</button>}
           </div>
         ))}
       </section>

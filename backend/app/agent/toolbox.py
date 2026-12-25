@@ -32,13 +32,11 @@ class ToolResult:
 
 
 class Toolbox:
-    def __init__(self, client: Client, constraints: dict, emit, state: dict, quantity_known: bool):
+    def __init__(self, client: Client, constraints: dict, emit):
         self.client, self.constraints, self.emit = client, constraints, emit
-        self.state, self.quantity_known = state, quantity_known
         self.calls = 0
         self.cart_changed = False
         self.allow_cancel = False  # set only when the user's own message says "cancel"
-        self.quantity_required = False
 
     def _guarded(self, name: str, args: dict) -> dict:
         c, args = self.constraints, dict(args)
@@ -62,16 +60,6 @@ class Toolbox:
         self.calls += 1
         await self.emit({"type": "tool_call", "id": self.calls, "name": name, "args": args})
         started = time.perf_counter()
-        if name == "add_to_cart" and args.get("quantity", 1) > 0 and not self.quantity_known:
-            self.quantity_required = True
-            self.state.setdefault("pending_quantity", {"args": args})
-            result = ToolResult(False, {}, "QUANTITY_REQUIRED: Ask how many plates the user wants")
-            await self.emit({
-                "type": "tool_result", "id": self.calls, "name": name, "ok": False,
-                "summary": "Waiting for plate count",
-                "ms": round((time.perf_counter() - started) * 1000),
-            })
-            return result
         response = await self.client.call_tool(name, args)
         if response.is_error:
             text = " ".join(getattr(part, "text", "") for part in response.content)
@@ -104,11 +92,11 @@ def summarise(name: str, result: ToolResult) -> str:
 
 
 @asynccontextmanager
-async def connect(app, token: str, constraints: dict, emit, state: dict, quantity_known: bool):
+async def connect(app, token: str, constraints: dict, emit):
     """In-process HTTP to /mcp: same protocol and auth as an external client."""
     async with httpx2.AsyncClient(
         transport=httpx2.ASGITransport(app=app),
         headers={"Authorization": f"Bearer {token}"}, timeout=30,
     ) as http:
         async with Client(streamable_http_client("http://twiggy.internal/mcp", http_client=http)) as client:
-            yield Toolbox(client, constraints, emit, state, quantity_known)
+            yield Toolbox(client, constraints, emit)

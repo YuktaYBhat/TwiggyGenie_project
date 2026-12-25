@@ -1,6 +1,6 @@
 export interface User {
   id: number; email: string | null; name: string; city: string; address: string;
-  diet: string; allergens: string[]; budget: number; wallet_balance: number;
+  diet: string; allergens: string[]; budget: number;
 }
 export interface CartLine { dish_id: string; name: string; quantity: number; unit_price: number; line_total: number; added_by: string }
 export interface Cart { restaurant_name: string | null; items: CartLine[]; total: number; budget: number; over_budget: boolean; eta_minutes: number | null }

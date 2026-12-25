@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import json
 
-from sqlalchemy import func, inspect, select, text
+from sqlalchemy import func, select
 
 from app.core.config import settings
 from app.db.database import engine, session_scope
@@ -22,11 +22,6 @@ def _read(filename: str) -> list[dict]:
 
 def seed() -> None:
     Base.metadata.create_all(engine)
-    if "wallet_balance" not in {column["name"] for column in inspect(engine).get_columns("users")}:
-        with engine.begin() as connection:
-            connection.execute(text(
-                "ALTER TABLE users ADD COLUMN wallet_balance INTEGER NOT NULL DEFAULT 0"
-            ))
     with session_scope() as db:
         if db.scalar(select(func.count()).select_from(Restaurant)):
             return  # already loaded

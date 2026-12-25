@@ -43,10 +43,10 @@ def profile_fields(data: dict) -> dict:
 
 
 def create_user(db: Session, data: dict, email: str | None = None,
-                password: str | None = None, initial_balance: int = 0) -> User:
+                password: str | None = None) -> User:
     fields = profile_fields({"city": "Bengaluru", "diet": "nonveg", "allergens": [], **data})
     user = User(email=email, password_hash=hash_password(password) if password else None,
-                wallet_balance=initial_balance, **fields)
+                **fields)
     db.add(user)
     db.flush()
     return user
@@ -62,8 +62,7 @@ def signup(
         raise CommerceError("INVALID_INPUT", "Password must be 8 to 128 characters", 422)
     if db.scalar(select(User).where(User.email == email)):
         raise CommerceError("EMAIL_TAKEN", "An account with this email already exists", 409)
-    starting_balance = int(profile.get("budget", 500))
-    user = create_user(db, profile, email, password, starting_balance)
+    user = create_user(db, profile, email, password)
     return user, issue_token(db, user.id, "session", days=7)
 
 
@@ -83,5 +82,4 @@ def update_profile(db: Session, user: User, data: dict) -> User:
 
 def profile_out(user: User) -> dict:
     return {key: getattr(user, key) for key in
-            ("id", "email", "name", "city", "address", "lat", "lng", "diet", "allergens", "budget",
-             "wallet_balance")}
+            ("id", "email", "name", "city", "address", "lat", "lng", "diet", "allergens", "budget")}

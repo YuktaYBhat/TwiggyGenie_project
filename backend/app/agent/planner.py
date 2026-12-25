@@ -9,7 +9,7 @@ import difflib
 import re
 
 from .catalog import base_name, cities_of, dish_bases, restaurants, why_unavailable
-from .intent import Facts, extract, normalise
+from .intent import Facts, extract, is_quantity_only, normalise
 from .toolbox import Toolbox
 
 CUISINES = {"chinese": "Chinese", "south indian": "South Indian", "north indian": "North Indian",
@@ -67,11 +67,15 @@ def _flatten(data: dict) -> list[dict]:
             for r in data.get("restaurants", []) for d in r["matching_dishes"]]
 
 
-def _best(candidates: list[dict], by: str = "rating") -> list[dict]:
+def _ranked(candidates: list[dict], by: str = "rating") -> list[dict]:
     keys = {"rating": lambda d: (-d["rating"], d["eta"], d["price"], d["dish_id"]),
             "price": lambda d: (d["price"], -d["rating"], d["dish_id"])}
+    return sorted(candidates, key=keys[by])
+
+
+def _best(candidates: list[dict], by: str = "rating") -> list[dict]:
     result, seen = [], set()
-    for dish in sorted(candidates, key=keys[by]):
+    for dish in _ranked(candidates, by):
         if base_name(dish["name"]) not in seen:
             seen.add(base_name(dish["name"]))
             result.append(dish)
@@ -96,8 +100,6 @@ class Planner:
     async def _add(self, dish: dict, quantity: int, mode: str = "add") -> str:
         result = await self.t.call("add_to_cart", {
             "dish_id": dish["dish_id"], "quantity": quantity, "mode": mode})
-        if result.code == "QUANTITY_REQUIRED":
-            return "How many plates would you like?"
         if result.ok:
             self.state["last_dish_id"] = dish["dish_id"]
             self.state.pop("options", None)
@@ -176,7 +178,9 @@ class Planner:
             index = 1
         if index is None or not 1 <= index <= len(options):
             return None
-        return await self._add(options[index - 1], facts.quantity or self.state.get("options_qty", 1))
+        quantity = self.state.get("options_qty", 1) if is_quantity_only(text) else (
+            facts.quantity or self.state.get("options_qty", 1))
+        return await self._add(options[index - 1], quantity)
 
     async def _cart_line(self, text: str) -> tuple[dict | None, dict]:
         cart = (await self.t.call("view_cart")).data
@@ -346,7 +350,17 @@ class Planner:
                     [d for d in found if d["cuisine"] != "Desserts"]
 
         if found:
-            ranked = _best(found, "price" if cheap else "rating")
+            sort_by = "price" if cheap else "rating"
+            if "dosa" in words and facts.quantity is None:
+                variants, seen = [], set()
+                for dish in _ranked(found, sort_by):
+                    key = (dish["restaurant_id"], dish["dish_id"])
+                    if key not in seen:
+                        seen.add(key)
+                        variants.append(dish)
+                if len(variants) > 1:
+                    return self._offer(variants, quantity, "I found a few dosa options:")
+            ranked = _best(found, sort_by)
             # A broad word like "biryani" covering several dishes is ambiguous: ask once.
             if words and len(words) == 1 and words[0] in DISH_WORDS and len(ranked) > 1:
                 return self._offer(ranked, quantity, f"There are a few kinds of {words[0]}:")

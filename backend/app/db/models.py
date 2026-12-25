@@ -89,7 +89,6 @@ class User(Base):
     diet: Mapped[str] = mapped_column(String(12))  # veg | jain | eggetarian | nonveg
     allergens: Mapped[list[str]] = mapped_column(JSON, default=list)
     budget: Mapped[int] = mapped_column(Integer, default=500)
-    wallet_balance: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
 

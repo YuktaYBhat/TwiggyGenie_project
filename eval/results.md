@@ -1,4 +1,4 @@
-# Eval results (2026-12-25)
+# Eval results (2026-12-26)
 
 Planner used: rules
 
@@ -8,8 +8,8 @@ Planner used: rules
 | Task success | 40/40 (100%) |
 | Constraint violations | 0 |
 | Average tool calls per task | 4.3 |
-| Latency per turn, median | 36 ms |
-| Latency per turn, p95 | 76 ms |
+| Latency per turn, median | 61 ms |
+| Latency per turn, p95 | 142 ms |
 | Total model cost | $0.0000 |
 
 | # | City | Request | Possible? | Result | Tool calls |

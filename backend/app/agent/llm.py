@@ -11,12 +11,15 @@ from app.core.config import settings
 from .toolbox import MODEL_TOOLS, Toolbox
 
 MAX_STEPS = 8
+RETRYABLE_STATUSES = (500, 503)
+MAX_RETRIES = 1
 
 SYSTEM_PROMPT = """You are Genie, the food ordering assistant of Twiggy.
 Use the tools to find food and edit the cart. Rules:
 - If the request is too vague to act on (no dish, cuisine, meal, taste or budget), ask exactly ONE short clarifying question and call no tools.
-- Before adding any positive quantity to the cart, make sure the user explicitly stated how many plates. If not, ask "How many plates would you like?" and do not add yet.
 - When replacing a cart item, preserve its current quantity unless the user gives a different count.
+- Use one plate by default when no quantity is specified. After a preview, a number changes the plate count; do not treat it as permission to place the order.
+- When choosing from a numbered list, a bare number selects that option and uses the quantity already requested, or one if none was specified.
 - If the user delegates the choice ("something spicy under 300"), pick a good option and add it.
 - "make it two" or "swap X" edit the current cart: call view_cart, then add_to_cart with mode="set" (quantity 0 removes).
 - If nothing safe matches, say so plainly, offer alternatives and ask. Never substitute silently.
@@ -42,12 +45,12 @@ async def _tool_specs(toolbox: Toolbox) -> list[dict]:
 async def _stream(client: httpx.AsyncClient, payload: dict, emit, usage: dict) -> dict:
     """One streamed completion. Returns the assembled assistant message."""
     text, calls = "", {}
-    for attempt in range(3):
+    for attempt in range(MAX_RETRIES + 1):
         async with client.stream("POST", f"{settings.llm_base_url}/chat/completions", json=payload,
                                  headers={"Authorization": f"Bearer {settings.llm_api_key}"}) as response:
-            if response.status_code in (429, 500, 503) and attempt < 2:
+            if response.status_code in RETRYABLE_STATUSES and attempt < MAX_RETRIES:
                 await response.aread()
-                await asyncio.sleep(2 * (attempt + 1))
+                await asyncio.sleep(1)
                 continue
             if response.status_code != 200:
                 body = (await response.aread()).decode(errors="replace")[:300]
@@ -114,8 +117,6 @@ async def run(toolbox: Toolbox, history: list[dict], message: str, context: str,
                     if name == "cancel_order" and not toolbox.allow_cancel:
                         raise ValueError("the user did not ask to cancel")
                     result = await toolbox.call(name, args)
-                    if toolbox.quantity_required:
-                        return ""
                     content = json.dumps(result.data if result.ok else {"error": result.error})
                 except ValueError as exc:
                     content = json.dumps({"error": str(exc)})

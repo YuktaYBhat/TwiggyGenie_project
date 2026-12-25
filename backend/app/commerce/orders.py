@@ -103,18 +103,6 @@ def place_order(
         .values(used_at=utcnow()).execution_options(synchronize_session=False))
     if claimed.rowcount != 1:
         raise CommerceError("CONFIRMATION_USED", "This confirmation was already used", 409)
-    charged = db.execute(
-        update(User).where(User.id == user.id, User.wallet_balance >= cart.total)
-        .values(wallet_balance=User.wallet_balance - cart.total)
-        .execution_options(synchronize_session=False))
-    if charged.rowcount != 1:
-        db.refresh(user)
-        raise CommerceError(
-            "INSUFFICIENT_FUNDS",
-            f"Your demo balance is ₹{user.wallet_balance}; this order costs ₹{cart.total}.",
-            409,
-        )
-    db.refresh(user)
     now = utcnow()
     order = Order(
         id=f"TWG-{secrets.token_hex(4).upper()}", user_id=user.id,
@@ -192,13 +180,8 @@ def cancel_order(db: Session, user: User, order_id: str) -> OrderOut:
     if cancelled.rowcount != 1:
         db.refresh(order)
         raise CommerceError("CANNOT_CANCEL", f"Order is {order.status}; it can no longer be cancelled", 409)
-    db.execute(
-        update(User).where(User.id == user.id)
-        .values(wallet_balance=User.wallet_balance + order.total)
-        .execution_options(synchronize_session=False))
     order.status = "CANCELLED"
     order.history = history
-    db.refresh(user)
     return order_out(db, order)
 
 

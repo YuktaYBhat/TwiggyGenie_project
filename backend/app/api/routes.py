@@ -135,31 +135,12 @@ def eval_token(body: EvalProfile, db: Session = DB) -> dict:
     """Graders' contract: a fresh user with this profile; the token works for /mcp."""
     if not settings.enable_eval_endpoint:
         raise CommerceError("NOT_FOUND", "Not found", 404)
-    user = users.create_user(db, {**body.model_dump(), "name": "Eval user"}, initial_balance=5000)
+    user = users.create_user(db, {**body.model_dump(), "name": "Eval user"})
     return {"token": issue_token(db, user.id, "eval", days=7)}
 
 
 @router.get("/me")
 def me(user: User = Depends(current_user, scope="function")) -> dict:
-    return users.profile_out(user)
-
-
-class WalletAmount(BaseModel):
-    amount: int = Field(gt=0, le=1_000_000)
-
-
-@router.post("/me/wallet/add")
-def add_demo_funds(
-    body: WalletAmount, user: User = Depends(current_user, scope="function"), db: Session = DB,
-) -> dict:
-    updated = db.execute(
-        update(User).where(
-            User.id == user.id, User.wallet_balance <= 1_000_000 - body.amount,
-        ).values(wallet_balance=User.wallet_balance + body.amount)
-        .execution_options(synchronize_session=False))
-    if updated.rowcount != 1:
-        raise CommerceError("WALLET_LIMIT", "Demo balance cannot exceed ₹1,000,000", 409)
-    db.refresh(user)
     return users.profile_out(user)
 
 

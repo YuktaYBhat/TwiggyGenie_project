@@ -21,9 +21,6 @@ Open http://localhost:8000 and sign up. It works without any API key using a rul
 The backend reads `.env.local` (Neon CLI output) and `.env`; real environment variables take
 precedence. For the LLM agent, copy `.env.example` to `.env` and set `LLM_API_KEY`.
 Assistant conversations are saved to your account and can be reopened from **Chat history**.
-The signup budget is also the starting demo balance; users can add more from Profile. Order
-placement deducts the total; an eligible cancellation refunds it. Balance changes are saved in the database.
-No payment provider or real money is involved.
 
 ## Get a test token (for the MCP server)
 
@@ -74,8 +71,9 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8000/mcp --transport 
 | `track_order` | PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED |
 | `cancel_order` | Only before preparation starts |
 
-In web chat, Genie asks for a plate count before adding a new item when the request omits one.
-Reply with a number (for example, “two”); requests with an explicit count continue directly to the cart preview.
+In web chat, Genie adds one plate when no count is specified and shows a preview. If a dosa
+request has multiple matches and no count is specified, Genie asks which option to add first.
+Reply “yes” to place the order, or send a number to change the plate count before confirming.
 
 ## Group orders
 

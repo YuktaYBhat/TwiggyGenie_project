@@ -5,6 +5,7 @@ import httpx
 import pytest
 
 from app.agent import orchestrator
+from app.agent.intent import extract
 from app.core.config import settings
 
 
@@ -26,41 +27,95 @@ def test_nothing_is_ordered_until_yes(client, make_user, say):
     assert "Order placed" in text and len(orders(client, user)) == 1
 
 
-def test_ordering_asks_plate_count_then_adds_exact_quantity(client, make_user, say):
+def test_unspecified_quantity_defaults_to_one_and_preview_allows_count_change(client, make_user, say):
     user = make_user(diet="veg")
-    text, events = say(user, "masala dosa")
-    assert "How many plates" in text and not any(e["type"] == "preview" for e in events)
+    text, _ = say(user, "masala dosa")
+    assert "Which one should I add?" in text
     assert not cart(client, user)["items"]
+
+    text, events = say(user, "1")
+    assert cart(client, user)["items"][0]["quantity"] == 1
+    assert any(e["type"] == "preview" for e in events)
+    assert 'Reply "yes"' in text and "number to change plates" in text
 
     text, events = say(user, "two")
     assert cart(client, user)["items"][0]["quantity"] == 2
     assert any(e["type"] == "preview" for e in events) and "Reply \"yes\"" in text
+    assert not orders(client, user)
+
+
+def test_two_dish_request_adds_requested_quantity_directly(client, make_user, say):
+    user = make_user(diet="veg", budget=3000)
+    text, events = say(user, "two masala dosa")
+    assert cart(client, user)["items"][0]["quantity"] == 2
+    assert any(e["type"] == "preview" for e in events)
+    assert "2 ×" in text
+
+
+def test_number_after_preview_with_multiple_dishes_asks_which_dish(client, make_user, say):
+    user = make_user(diet="veg", budget=3000)
+    say(user, "one rava upma")
+    client.post("/api/cart", headers=user, json={"dish_id": "D0005", "quantity": 1})
+
+    text, _ = say(user, "2")
+    assert "Which dish" in text
+    assert sorted(item["quantity"] for item in cart(client, user)["items"]) == [1, 1]
+
+    text, events = say(user, "rava upma")
+    assert any(item["quantity"] == 2 for item in cart(client, user)["items"])
+    assert any(e["type"] == "preview" for e in events)
+    assert not orders(client, user)
+
+
+def test_numbered_option_two_does_not_set_quantity_to_two(client, make_user, say):
+    user = make_user(diet="veg", budget=3000)
+    text, _ = say(user, "paneer")
+    assert "Reply with a number" in text
+
+    say(user, "2")
+    items = cart(client, user)["items"]
+    assert len(items) == 1 and items[0]["quantity"] == 1
 
 
 def test_single_plate_word_is_an_explicit_quantity(client, make_user, say):
     user = make_user()
     text, events = say(user, "one masala dosa")
-    assert "How many plates" not in text and cart(client, user)["items"][0]["quantity"] == 1
+    assert cart(client, user)["items"][0]["quantity"] == 1
     assert any(e["type"] == "preview" for e in events)
 
 
 def test_hindi_dish_and_plate_count_are_understood(client, make_user, say):
     user = make_user(diet="veg", budget=2000)
-    text, _ = say(user, "मुझे पनीर बटर मसाला चाहिए")
-    assert "How many plates" in text
+    text, events = say(user, "मुझे पनीर बटर मसाला चाहिए")
+    assert cart(client, user)["items"][0]["quantity"] == 1
+    assert any(e["type"] == "preview" for e in events)
 
     text, events = say(user, "दो प्लेट")
     assert cart(client, user)["items"][0]["quantity"] == 2
-    assert any(e["type"] == "preview" for e in events)
+    assert any(e["type"] == "preview" for e in events) and "Reply \"yes\"" in text
 
 
 def test_hindi_speech_to_text_idli_variant_is_understood(client, make_user, say):
     user = make_user(diet="veg", budget=2000)
-    text, _ = say(user, "एडली सांभर")
-    assert "How many plates" in text
+    text, events = say(user, "एडली सांभर")
+    assert cart(client, user)["items"][0]["quantity"] == 1
+    assert any(e["type"] == "preview" for e in events)
 
     say(user, "दो प्लेट")
     assert cart(client, user)["items"][0]["quantity"] == 2
+
+
+@pytest.mark.parametrize(("message", "allergen"), [
+    ("मुझे मूंगफली से एलर्जी है", "peanut"),
+    ("मुझे दूध से एलर्जी है", "dairy"),
+    ("मुझे ग्लूटेन से एलर्जी है", "gluten"),
+    ("मुझे सोया से एलर्जी है", "soy"),
+    ("मुझे अंडे से एलर्जी है", "egg"),
+    ("मुझे ट्री नट्स से एलर्जी है", "tree_nut"),
+    ("मूंगफली के बिना", "peanut"),
+])
+def test_hindi_allergies_are_detected(message, allergen):
+    assert allergen in extract(message).allergens
 
 
 def test_chat_conversations_are_saved_separately_and_private(client, make_user):
@@ -193,24 +248,41 @@ def test_llm_cannot_override_the_allergy_filter(client, make_user, say, fake_mod
     assert echoed["extra_content"]["google"]["thought_signature"] == "sig"
 
 
-def test_llm_cannot_add_without_a_plate_count(client, make_user, say, fake_model):
+def test_llm_add_without_a_plate_count_defaults_to_one(client, make_user, say, fake_model):
     fake_model(("add_to_cart", {"dish_id": "D0001"}))
     user = make_user()
     text, events = say(user, "something spicy")
-    assert "How many plates" in text
-    assert any(e.get("summary") == "Waiting for plate count" for e in events)
-    assert not cart(client, user)["items"]
-
-    say(user, "3")
-    assert cart(client, user)["items"][0]["quantity"] == 3
+    assert cart(client, user)["items"][0]["quantity"] == 1
+    assert any(e["type"] == "preview" for e in events)
+    assert "number to change plates" in text
 
 
-def test_model_outage_falls_back_to_rules(client, make_user, say, monkeypatch):
+def test_model_outage_falls_back_to_rules_and_logs_reason(client, make_user, say, monkeypatch, caplog):
     monkeypatch.setattr(settings, "llm_api_key", "test-key")
     monkeypatch.setattr(orchestrator, "llm_transport", httpx.MockTransport(lambda r: httpx.Response(401)))
     user = make_user(city="Mumbai", budget=1500)
     text, events = say(user, "chicken biryani for two")
-    assert any(e["type"] == "notice" for e in events) and cart(client, user)["items"][0]["quantity"] == 2
+    assert not any(e["type"] == "notice" for e in events)
+    assert cart(client, user)["items"][0]["quantity"] == 2
+    assert any("LLMError" in record.message and "401" in record.message for record in caplog.records)
+
+
+def test_model_timeout_falls_back_without_user_notice(client, make_user, say, monkeypatch, caplog):
+    async def slow_model(*_args, **_kwargs):
+        import asyncio
+        await asyncio.sleep(0.05)
+
+    monkeypatch.setattr(settings, "llm_api_key", "test-key")
+    monkeypatch.setattr(orchestrator, "LLM_REQUEST_TIMEOUT_SECONDS", 0.01)
+    monkeypatch.setattr(orchestrator.llm, "run", slow_model)
+    user = make_user(city="Mumbai", budget=1500)
+
+    text, events = say(user, "something spicy")
+
+    assert "Total ₹" in text
+    assert not any(e["type"] == "notice" for e in events)
+    assert any(e["type"] == "done" and e["metrics"]["mode"] == "rules" for e in events)
+    assert any("timed out after 0.01 seconds" in record.message for record in caplog.records)
 
 
 def test_group_order_respects_both_peoples_rules(client, make_user, say):

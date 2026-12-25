@@ -26,13 +26,14 @@ from app.db.database import session_scope
 from app.db.models import AuthToken, ChatConversation, ChatState, User, utcnow
 
 from . import llm
-from .intent import extract, is_no, is_yes
+from .intent import extract, is_no, is_quantity_only, is_yes, normalise
 from .planner import DISH_WORDS, Planner
 from .toolbox import Toolbox, connect
 
 log = logging.getLogger("twiggy.genie")
 _locks: dict[int, asyncio.Lock] = {}
 llm_transport = None  # tests inject a fake model API here
+LLM_REQUEST_TIMEOUT_SECONDS = 15
 
 
 def fresh_state() -> dict:
@@ -102,7 +103,30 @@ async def _preview(toolbox: Toolbox, state: dict, emit) -> str:
     notes = f" Note: {'; '.join(data['warnings'])}." if data["warnings"] else ""
     return (f"Cart from {data['cart']['restaurant_name']}: {lines}. Total ₹{total}, "
             f"about {data['cart']['eta_minutes']} min to {data['delivery_address']}.{notes} "
-            "Reply \"yes\" to place the order.")
+            "Reply \"yes\" to place the order, or send a number to change plates.")
+
+
+async def _change_quantity(toolbox: Toolbox, state: dict, quantity: int, dish: dict | None = None) -> str:
+    cart_result = await toolbox.call("view_cart")
+    items = cart_result.data.get("items", []) if cart_result.ok else []
+    if not items:
+        state["pending"] = None
+        state.pop("quantity_change_selection", None)
+        return "Your cart is empty, so there are no plates to change."
+    if dish is None:
+        if len(items) > 1:
+            state["quantity_change_selection"] = quantity
+            choices = "; ".join(f"{index}. {item['name']}" for index, item in enumerate(items, 1))
+            return f"Which dish would you like to change to {quantity} plates? {choices}"
+        dish = items[0]
+    result = await toolbox.call("add_to_cart", {
+        "dish_id": dish["dish_id"], "quantity": quantity, "mode": "set",
+    })
+    if not result.ok:
+        return f"I couldn't change the quantity: {result.message}"
+    state.pop("quantity_change_selection", None)
+    return f"Updated {dish['name']} to {quantity} plate(s).\n\n" + await _preview(
+        toolbox, state, toolbox.emit)
 
 
 async def _confirm(toolbox: Toolbox, state: dict) -> str:
@@ -149,30 +173,35 @@ async def _turn(app, user_id: int, message: str, emit, conversation_id: str | No
         streamed = streamed or event["type"] == "token"
         await emit(event)
 
-    preserving_cart_quantity = bool(info["cart"]["items"]) and bool(re.search(
-        r"\b(swap|replace|change|make it|make them|another one|one more)\b", message, re.I))
-    quantity_known = facts.quantity is not None or preserving_cart_quantity
-    async with connect(app, info["token"], constraints, relay, state, quantity_known) as toolbox:
+    async with connect(app, info["token"], constraints, relay) as toolbox:
         reply = ""
-        pending_quantity = state.get("pending_quantity")
-        if pending_quantity and facts.quantity is None and re.search(
-                r"\b(order|get|want|need|something|anything|eat|hungry|" + "|".join(DISH_WORDS) + r")\b",
-                message, re.I):
-            state.pop("pending_quantity")
-            pending_quantity = None
-        if pending_quantity:
-            if facts.quantity is None or not 1 <= facts.quantity <= 50:
-                reply = "How many plates would you like? Please choose a number from 1 to 50."
-            else:
-                add_args = dict(pending_quantity["args"])
-                add_args["quantity"] = facts.quantity
-                state.pop("pending_quantity")
-                result = await toolbox.call("add_to_cart", add_args)
-                if result.ok:
-                    reply = f"Added {facts.quantity} × your selection.\n\n"
-                    reply += await _preview(toolbox, state, relay)
+        quantity_change_selection = state.get("quantity_change_selection")
+        if quantity_change_selection is not None:
+            normalized_message = normalise(message)
+            if is_quantity_only(message):
+                result = await toolbox.call("view_cart")
+                items = result.data.get("items", [])
+                if facts.quantity and 1 <= facts.quantity <= len(items):
+                    reply = await _change_quantity(
+                        toolbox, state, quantity_change_selection, items[facts.quantity - 1])
                 else:
-                    reply = f"I couldn't add that: {result.message}"
+                    choices = "; ".join(
+                        f"{index}. {item['name']}" for index, item in enumerate(items, 1))
+                    reply = f"Which dish should I change? Reply with its number or name: {choices}."
+            else:
+                result = await toolbox.call("view_cart")
+                matches = [
+                    item for item in result.data.get("items", [])
+                    if normalise(item["name"]) in normalized_message
+                    or normalized_message in normalise(item["name"])
+                ]
+                if len(matches) == 1:
+                    reply = await _change_quantity(toolbox, state, quantity_change_selection, matches[0])
+                else:
+                    names = "; ".join(item["name"] for item in result.data.get("items", []))
+                    reply = f"Which dish should I change? Please name one of these: {names}."
+        elif state["pending"] and is_quantity_only(message):
+            reply = await _change_quantity(toolbox, state, facts.quantity or 1)
         elif state["pending"] and is_yes(message):
             reply = await _confirm(toolbox, state)
         elif state["pending"] and is_no(message):
@@ -185,16 +214,19 @@ async def _turn(app, user_id: int, message: str, emit, conversation_id: str | No
             toolbox.allow_cancel = bool(re.search(r"\bcancel", message, re.I))
             if settings.llm_api_key:
                 try:
-                    reply = await llm.run(toolbox, state["history"], message, prompt, relay,
-                                          usage, llm_transport)
+                    reply = await asyncio.wait_for(
+                        llm.run(toolbox, state["history"], message, prompt, relay,
+                                usage, llm_transport),
+                        timeout=LLM_REQUEST_TIMEOUT_SECONDS,
+                    )
                     mode = settings.llm_model
-                    if toolbox.quantity_required:
-                        reply = "How many plates would you like?"
-                        if streamed:
-                            await relay({"type": "token", "text": "\n\n" + reply})
+                except asyncio.TimeoutError:
+                    log.warning("Gemini request timed out after %s seconds; using rules",
+                                LLM_REQUEST_TIMEOUT_SECONDS)
                 except Exception as exc:  # outage, quota, bad key: keep serving
-                    log.warning("LLM unavailable, using rules: %s", exc)
-                    await emit({"type": "notice", "text": "The language model is unavailable; using basic mode."})
+                    reason = str(exc).strip() or "no error details"
+                    log.warning("LLM unavailable, using rules (%s): %s",
+                                type(exc).__name__, reason, exc_info=True)
             if mode == "rules":
                 if open_options:
                     state["options"] = open_options

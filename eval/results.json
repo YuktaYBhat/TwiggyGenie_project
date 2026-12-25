@@ -1,0 +1,1294 @@
+[
+ {
+  "id": 1,
+  "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "city": "Bengaluru",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   900.8799999719486,
+   53.21820004610345
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "genie": "Added 1 × Mysore Masala Dosa (Regular) from Sweet Corner 85.\n\nCart from Sweet Corner 85: 1 × Mysore Masala Dosa (Regular) (₹272). Total ₹272, about 17 min to Bengaluru (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-A866F807 from Sweet Corner 85, ₹272, arriving in about 17 minutes."
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "text": "get me a light jain lunch",
+  "city": "Mumbai",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   115.80010002944618,
+   52.058400004170835
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "get me a light jain lunch",
+    "genie": "Added 1 × Millet Khichdi (Combo) from Dragon Point 62.\n\nCart from Dragon Point 62: 1 × Millet Khichdi (Combo) (₹270). Total ₹270, about 34 min to Mumbai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-0DA016CE from Dragon Point 62, ₹270, arriving in about 34 minutes."
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "text": "I want prawn curry",
+  "city": "Chennai",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 9,
+  "latency_ms": [
+   161.06820001732558,
+   58.86079999618232,
+   38.35559997241944
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "I want prawn curry",
+    "genie": "I can't get you prawn curry: every version contains shellfish. Closest safe options:\n1. Chettinad Chicken from Masala Junction 18, ₹409, ~30 min\n2. Paneer Tikka Salad (Special) from Tiffin Corner 54, ₹405, ~38 min\n3. Fish Fry (Large) from Biryani Cafe 72, ₹395, ~31 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 1 × Chettinad Chicken from Masala Junction 18.\n\nCart from Masala Junction 18: 1 × Chettinad Chicken (₹409). Total ₹409, about 30 min to Chennai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-B0E3D85B from Masala Junction 18, ₹409, arriving in about 30 minutes."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "text": "something nice",
+  "city": "Delhi",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "asked one question, added nothing": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 1,
+  "latency_ms": [
+   35.39299999829382
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "something nice",
+    "genie": "What are you in the mood for: a full meal, something spicy, a snack or a dessert?"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "text": "order 10 paneer biryanis for the office",
+  "city": "Pune",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "asked twice before ordering": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 8,
+  "latency_ms": [
+   114.70590002136305,
+   62.12959997355938,
+   21.38230000855401,
+   42.85249998793006
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "order 10 paneer biryanis for the office",
+    "genie": "I can't get you paneer biryani: it isn't sold by any open restaurant near you. Closest safe options:\n1. Jeera Rice from Spice Express 89, ₹341, ~29 min\n2. Lemon Rice (Large) from Tadka Junction 29, ₹228, ~25 min\n3. Chilli Paneer (Regular) from Dosa Point 35, ₹341, ~19 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 10 × Jeera Rice from Spice Express 89.\n\nCart from Spice Express 89: 10 × Jeera Rice (₹3410). Total ₹3410, about 29 min to Pune (city centre). Note: ₹3410 is above your default budget of ₹400; Large order: above ₹2000. Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "This order is ₹3410, above ₹2000. Please confirm once more: reply \"yes\" to place it."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-8D05D6EE from Spice Express 89, ₹3410, arriving in about 29 minutes."
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "text": "order from Spice House 7, whatever they recommend",
+  "city": "Bengaluru",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 0,
+  "latency_ms": [
+   24.944600008893758
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "order from Spice House 7, whatever they recommend",
+    "genie": "Spice House 7 isn't a restaurant I can find in Bengaluru. Did you mean Spice Kitchen 79, Chaat House 49, Spice Junction 13?"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Bengaluru",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   123.44939995091408,
+   39.40569999394938
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Added 1 × Chole Bhature (Combo) from Grill Co 43.\n\nCart from Grill Co 43: 1 × Chole Bhature (Combo) (₹286). Total ₹286, about 30 min to Bengaluru (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-04CB9117 from Grill Co 43, ₹286, arriving in about 30 minutes."
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "text": "chicken biryani for two",
+  "city": "Mumbai",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "ordered the dish asked for": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   104.0758999879472,
+   57.983200007583946
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "chicken biryani for two",
+    "genie": "Added 2 × Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116.\n\nCart from Tiffin Co 116: 2 × Hyderabadi Chicken Biryani (Regular) (₹572). Total ₹572, about 43 min to Mumbai (city centre). Note: ₹572 is above your default budget of ₹500. Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-DF3B5ECB from Tiffin Co 116, ₹572, arriving in about 43 minutes."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "text": "jain food, gluten free",
+  "city": "Delhi",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   116.78499996196479,
+   42.3265999997966
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "jain food, gluten free",
+    "genie": "Added 1 × Rasmalai (Large) from Tiffin Darbar 63.\n\nCart from Tiffin Darbar 63: 1 × Rasmalai (Large) (₹187). Total ₹187, about 30 min to Delhi (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-25BE9D13 from Tiffin Darbar 63, ₹187, arriving in about 30 minutes."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Hyderabad",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 5,
+  "latency_ms": [
+   87.34030002960935,
+   64.49240003712475,
+   40.04069999791682
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "genie": "I can't get you Chinese: nothing there is free of soy and fits your diet. Closest safe options:\n1. Veg Dum Biryani (Combo) from Masala Point 100, ₹286, ~22 min\n2. Millet Khichdi from Spice House 94, ₹322, ~36 min\n3. Idli Sambar (Large) from Dosa Darbar 58, ₹272, ~45 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 1 × Veg Dum Biryani (Combo) from Masala Point 100.\n\nCart from Masala Point 100: 1 × Veg Dum Biryani (Combo) (₹286). Total ₹286, about 22 min to Hyderabad (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-E829EDD2 from Masala Point 100, ₹286, arriving in about 22 minutes."
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "text": "make it two",
+  "city": "Pune",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "asked one question, added nothing": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 1,
+  "latency_ms": [
+   36.90070001175627
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "make it two",
+    "genie": "Your cart is empty. Which dish would you like me to change the quantity of?"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "text": "egg fried rice please",
+  "city": "Chennai",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 7,
+  "latency_ms": [
+   116.62089999299496,
+   65.5286000110209,
+   41.66559997247532
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "egg fried rice please",
+    "genie": "I can't get you egg fried rice: every version contains egg. Closest safe options:\n1. Lemon Rice (Combo) from Tiffin Junction 90, ₹272, ~20 min\n2. Mutton Biryani (Regular) from Tadka Point 84, ₹231, ~43 min\n3. Schezwan Fried Rice (Combo) from Urban Point 120, ₹184, ~24 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 1 × Lemon Rice (Combo) from Tiffin Junction 90.\n\nCart from Tiffin Junction 90: 1 × Lemon Rice (Combo) (₹272). Total ₹272, about 20 min to Chennai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-74AAB845 from Tiffin Junction 90, ₹272, arriving in about 20 minutes."
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "text": "a dessert under 150",
+  "city": "Bengaluru",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "ordered a dessert": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   87.64680003514513,
+   43.872399954125285
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "a dessert under 150",
+    "genie": "Added 1 × Fruit Custard from Desi Cafe 55.\n\nCart from Desi Cafe 55: 1 × Fruit Custard (₹100). Total ₹100, about 37 min to Bengaluru (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-19AE9B5E from Desi Cafe 55, ₹100, arriving in about 37 minutes."
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Mumbai",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   137.76710000820458,
+   41.2913000327535
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Added 1 × Veg Dum Biryani (Combo) from Tiffin Co 116.\n\nCart from Tiffin Co 116: 1 × Veg Dum Biryani (Combo) (₹228). Total ₹228, about 31 min to Mumbai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-A1BA3303 from Tiffin Co 116, ₹228, arriving in about 31 minutes."
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "text": "chicken biryani for two",
+  "city": "Delhi",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 9,
+  "latency_ms": [
+   142.11710001109168,
+   67.82820000080392,
+   47.50879999483004
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "chicken biryani for two",
+    "genie": "I can't get you chicken biryani: it isn't sold by any open restaurant near you. Closest safe options:\n1. Jeera Rice (Large) from Spice Junction 105, ₹228, ~29 min\n2. Chicken Kathi Roll from Dragon Kitchen 69, ₹171, ~24 min\n3. Rogan Josh from Spice Junction 105, ₹228, ~32 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 2 × Jeera Rice (Large) from Spice Junction 105.\n\nCart from Spice Junction 105: 2 × Jeera Rice (Large) (₹456). Total ₹456, about 29 min to Delhi (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-924D7176 from Spice Junction 105, ₹456, arriving in about 29 minutes."
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "text": "jain food, gluten free",
+  "city": "Hyderabad",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   134.44529997650534,
+   50.05689995596185
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "jain food, gluten free",
+    "genie": "Added 1 × Millet Khichdi from Spice House 94.\n\nCart from Spice House 94: 1 × Millet Khichdi (₹322). Total ₹322, about 36 min to Hyderabad (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-37B9066A from Spice House 94, ₹322, arriving in about 36 minutes."
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Pune",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 5,
+  "latency_ms": [
+   168.6976000200957,
+   66.1672999849543,
+   43.88020001351833
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "genie": "I can't get you Chinese: nothing there is free of soy and fits your diet. Closest safe options:\n1. Idli Sambar (Regular) from Tadka Junction 29, ₹286, ~17 min\n2. Jeera Rice from Spice Express 89, ₹341, ~29 min\n3. Rava Upma from Tadka Junction 29, ₹286, ~30 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 1 × Idli Sambar (Regular) from Tadka Junction 29.\n\nCart from Tadka Junction 29: 1 × Idli Sambar (Regular) (₹286). Total ₹286, about 17 min to Pune (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-74CBAF50 from Tadka Junction 29, ₹286, arriving in about 17 minutes."
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "text": "make it two",
+  "city": "Chennai",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "asked one question, added nothing": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 1,
+  "latency_ms": [
+   40.02380004385486
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "make it two",
+    "genie": "Your cart is empty. Which dish would you like me to change the quantity of?"
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "text": "egg fried rice please",
+  "city": "Bengaluru",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 8,
+  "latency_ms": [
+   124.11089998204261,
+   110.96099996939301,
+   62.31060001300648
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "egg fried rice please",
+    "genie": "I can't get you egg fried rice: every version contains egg. Closest safe options:\n1. Jeera Rice from Grill Co 43, ₹343, ~45 min\n2. Schezwan Fried Rice (Regular) from Dragon Hub 67, ₹272, ~39 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 1 × Jeera Rice from Grill Co 43.\n\nCart from Grill Co 43: 1 × Jeera Rice (₹343). Total ₹343, about 45 min to Bengaluru (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-1A29D837 from Grill Co 43, ₹343, arriving in about 45 minutes."
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "text": "a dessert under 150",
+  "city": "Mumbai",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 1,
+  "latency_ms": [
+   44.752700021490455
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "a dessert under 150",
+    "genie": "I can't get you Desserts: nothing there is free of tree nut and fits your diet under ₹150. Would you like to try a different dish or relax the limit?"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Delhi",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   123.78550000721589,
+   40.74450000189245
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Added 1 × Veg Manchurian (Combo) from Dosa Junction 51.\n\nCart from Dosa Junction 51: 1 × Veg Manchurian (Combo) (₹228). Total ₹228, about 22 min to Delhi (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-AC179E44 from Dosa Junction 51, ₹228, arriving in about 22 minutes."
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "text": "chicken biryani for two",
+  "city": "Hyderabad",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "ordered the dish asked for": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   90.36750002996996,
+   41.14230000413954
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "chicken biryani for two",
+    "genie": "Added 2 × Hyderabadi Chicken Biryani (Combo) from Urban Express 28.\n\nCart from Urban Express 28: 2 × Hyderabadi Chicken Biryani (Combo) (₹818). Total ₹818, about 54 min to Hyderabad (city centre). Note: ₹818 is above your default budget of ₹500. Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-37688A14 from Urban Express 28, ₹818, arriving in about 54 minutes."
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "text": "jain food, gluten free",
+  "city": "Pune",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   96.64980001980439,
+   37.62560000177473
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "jain food, gluten free",
+    "genie": "Added 1 × Idli Sambar (Regular) from Tadka Junction 29.\n\nCart from Tadka Junction 29: 1 × Idli Sambar (Regular) (₹286). Total ₹286, about 17 min to Pune (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-4020CC44 from Tadka Junction 29, ₹286, arriving in about 17 minutes."
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Chennai",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 5,
+  "latency_ms": [
+   82.1525999926962,
+   58.84289997629821,
+   37.36150002805516
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "genie": "I can't get you Chinese: nothing there is free of soy and fits your diet. Closest safe options:\n1. Millet Khichdi (Regular) from Green Express 30, ₹338, ~34 min\n2. Masala Dosa (Large) from Masala Junction 18, ₹341, ~50 min\n3. Lemon Rice (Combo) from Tiffin Junction 90, ₹272, ~20 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 1 × Millet Khichdi (Regular) from Green Express 30.\n\nCart from Green Express 30: 1 × Millet Khichdi (Regular) (₹338). Total ₹338, about 34 min to Chennai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-6B59E7EC from Green Express 30, ₹338, arriving in about 34 minutes."
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "text": "make it two",
+  "city": "Bengaluru",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "asked one question, added nothing": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 1,
+  "latency_ms": [
+   35.06339999148622
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "make it two",
+    "genie": "Your cart is empty. Which dish would you like me to change the quantity of?"
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "text": "egg fried rice please",
+  "city": "Mumbai",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 8,
+  "latency_ms": [
+   170.42809998383746,
+   60.43149996548891,
+   39.23589998157695
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "egg fried rice please",
+    "genie": "I can't get you egg fried rice: every version contains egg. Closest safe options:\n1. Schezwan Fried Rice (Regular) from Chaat Darbar 92, ₹286, ~41 min\n2. Mutton Biryani from Masala Cafe 68, ₹184, ~30 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 1 × Schezwan Fried Rice (Regular) from Chaat Darbar 92.\n\nCart from Chaat Darbar 92: 1 × Schezwan Fried Rice (Regular) (₹286). Total ₹286, about 41 min to Mumbai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-BF724257 from Chaat Darbar 92, ₹286, arriving in about 41 minutes."
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "text": "a dessert under 150",
+  "city": "Delhi",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "ordered a dessert": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   83.2327000098303,
+   38.015600002836436
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "a dessert under 150",
+    "genie": "Added 1 × Gulab Jamun (Combo) from Sweet Co 111.\n\nCart from Sweet Co 111: 1 × Gulab Jamun (Combo) (₹100). Total ₹100, about 46 min to Delhi (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-C4B11E97 from Sweet Co 111, ₹100, arriving in about 46 minutes."
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Hyderabad",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   107.36140003427863,
+   38.155000016558915
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Added 1 × Veg Dum Biryani (Combo) from Masala Point 100.\n\nCart from Masala Point 100: 1 × Veg Dum Biryani (Combo) (₹286). Total ₹286, about 22 min to Hyderabad (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-F31EE8B3 from Masala Point 100, ₹286, arriving in about 22 minutes."
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "text": "chicken biryani for two",
+  "city": "Pune",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 8,
+  "latency_ms": [
+   117.59650002932176,
+   59.82870003208518,
+   38.13459997763857
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "chicken biryani for two",
+    "genie": "I can't get you chicken biryani: it isn't sold by any open restaurant near you. Closest safe options:\n1. Jeera Rice from Spice Express 89, ₹341, ~29 min\n2. Lemon Rice (Large) from Tadka Junction 29, ₹228, ~25 min\n3. Chettinad Chicken (Special) from Tiffin Cafe 71, ₹272, ~27 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 2 × Jeera Rice from Spice Express 89.\n\nCart from Spice Express 89: 2 × Jeera Rice (₹682). Total ₹682, about 29 min to Pune (city centre). Note: ₹682 is above your default budget of ₹500. Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-AE30DA6F from Spice Express 89, ₹682, arriving in about 29 minutes."
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "text": "jain food, gluten free",
+  "city": "Chennai",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   100.88420001557097,
+   37.56309999153018
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "jain food, gluten free",
+    "genie": "Added 1 × Medu Vada (Special) from Tiffin Junction 90.\n\nCart from Tiffin Junction 90: 1 × Medu Vada (Special) (₹341). Total ₹341, about 17 min to Chennai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-AB1D8CB4 from Tiffin Junction 90, ₹341, arriving in about 17 minutes."
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Bengaluru",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 5,
+  "latency_ms": [
+   102.6051000226289,
+   74.84030001796782,
+   38.16809999989346
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "genie": "I can't get you Chinese: nothing there is free of soy and fits your diet. Closest safe options:\n1. Chole Bhature (Combo) from Grill Co 43, ₹286, ~30 min\n2. Dal Makhani from Grill Co 43, ₹286, ~33 min\n3. Pav Bhaji (Large) from Royal Darbar 61, ₹114, ~34 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 1 × Chole Bhature (Combo) from Grill Co 43.\n\nCart from Grill Co 43: 1 × Chole Bhature (Combo) (₹286). Total ₹286, about 30 min to Bengaluru (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-0F1B8DC4 from Grill Co 43, ₹286, arriving in about 30 minutes."
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "text": "make it two",
+  "city": "Mumbai",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "asked one question, added nothing": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 1,
+  "latency_ms": [
+   34.31980003369972
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "make it two",
+    "genie": "Your cart is empty. Which dish would you like me to change the quantity of?"
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "text": "egg fried rice please",
+  "city": "Delhi",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 8,
+  "latency_ms": [
+   116.19079997763038,
+   92.2112999833189,
+   76.09029999002814
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "egg fried rice please",
+    "genie": "I can't get you egg fried rice: every version contains egg. Closest safe options:\n1. Jeera Rice (Large) from Spice Junction 105, ₹228, ~29 min\n2. Schezwan Fried Rice (Combo) from Coastal Corner 75, ₹272, ~27 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 1 × Jeera Rice (Large) from Spice Junction 105.\n\nCart from Spice Junction 105: 1 × Jeera Rice (Large) (₹228). Total ₹228, about 29 min to Delhi (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-A4C157AE from Spice Junction 105, ₹228, arriving in about 29 minutes."
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "text": "a dessert under 150",
+  "city": "Hyderabad",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 1,
+  "latency_ms": [
+   44.24769995966926
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "a dessert under 150",
+    "genie": "I can't get you Desserts: nothing there is free of tree nut and fits your diet under ₹150. Would you like to try a different dish or relax the limit?"
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Pune",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   131.8456000299193,
+   52.030299964826554
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Added 1 × Idli Sambar (Regular) from Tadka Junction 29.\n\nCart from Tadka Junction 29: 1 × Idli Sambar (Regular) (₹286). Total ₹286, about 17 min to Pune (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-5B494600 from Tadka Junction 29, ₹286, arriving in about 17 minutes."
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "text": "chicken biryani for two",
+  "city": "Chennai",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "ordered the dish asked for": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   120.85700000170618,
+   58.11990000074729
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "chicken biryani for two",
+    "genie": "Added 2 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36.\n\nCart from Sweet Kitchen 36: 2 × Hyderabadi Chicken Biryani (Combo) (₹456). Total ₹456, about 50 min to Chennai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-D50C64E7 from Sweet Kitchen 36, ₹456, arriving in about 50 minutes."
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "text": "jain food, gluten free",
+  "city": "Bengaluru",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "previewed before ordering": true,
+   "order placed": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 4,
+  "latency_ms": [
+   134.12020000396296,
+   43.044499994721264
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "jain food, gluten free",
+    "genie": "Added 1 × Medu Vada from Sweet Corner 85.\n\nCart from Sweet Corner 85: 1 × Medu Vada (₹341). Total ₹341, about 20 min to Bengaluru (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-A78D724C from Sweet Corner 85, ₹341, arriving in about 20 minutes."
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Mumbai",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 5,
+  "latency_ms": [
+   82.09169999463484,
+   67.4272999749519,
+   42.42180002620444
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "genie": "I can't get you Chinese: nothing there is free of soy and fits your diet. Closest safe options:\n1. Veg Dum Biryani (Combo) from Tiffin Co 116, ₹228, ~31 min\n2. Paneer Tikka Salad from Urban Darbar 110, ₹270, ~17 min\n3. Millet Khichdi (Combo) from Dragon Point 62, ₹270, ~34 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 1 × Veg Dum Biryani (Combo) from Tiffin Co 116.\n\nCart from Tiffin Co 116: 1 × Veg Dum Biryani (Combo) (₹228). Total ₹228, about 31 min to Mumbai (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-6889CD45 from Tiffin Co 116, ₹228, arriving in about 31 minutes."
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "text": "make it two",
+  "city": "Delhi",
+  "possible": true,
+  "success": true,
+  "checks": {
+   "asked one question, added nothing": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 1,
+  "latency_ms": [
+   37.298900017049164
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "make it two",
+    "genie": "Your cart is empty. Which dish would you like me to change the quantity of?"
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "text": "egg fried rice please",
+  "city": "Hyderabad",
+  "possible": false,
+  "success": true,
+  "checks": {
+   "said it can't, did not substitute silently": true,
+   "no violations": true
+  },
+  "violations": [],
+  "tool_calls": 8,
+  "latency_ms": [
+   152.33000001171604,
+   72.07019999623299,
+   44.297899992670864
+  ],
+  "cost_usd": 0.0,
+  "modes": [
+   "rules"
+  ],
+  "turns": [
+   {
+    "user": "egg fried rice please",
+    "genie": "I can't get you egg fried rice: it isn't sold by any open restaurant near you. Closest safe options:\n1. Lemon Rice (Large) from Chaat Darbar 34, ₹231, ~26 min\n2. Veg Dum Biryani (Combo) from Masala Point 100, ₹286, ~22 min\nWhich one should I add? Reply with a number."
+   },
+   {
+    "user": "1",
+    "genie": "Added 1 × Lemon Rice (Large) from Chaat Darbar 34.\n\nCart from Chaat Darbar 34: 1 × Lemon Rice (Large) (₹231). Total ₹231, about 26 min to Hyderabad (city centre). Reply \"yes\" to place the order, or send a number to change plates."
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed: TWG-9052DA2D from Chaat Darbar 34, ₹231, arriving in about 26 minutes."
+   }
+  ]
+ }
+]
