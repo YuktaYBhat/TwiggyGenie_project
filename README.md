@@ -1,14 +1,25 @@
 # Twiggy Genie
 
-Order food from any AI assistant, over MCP. A commerce backend for six Indian cities, an MCP
-server with eight tools, and Genie, a web agent that uses the same tools.
+Twiggy Genie lets you order food by chatting. It covers six Indian cities and has three parts: a
+food ordering backend, an MCP server that AI assistants such as Claude or Cursor can connect to,
+and Genie, a chat agent on the web that uses the same tools.
 
-**Live demo:** _add your URL after deploying_
 
-## Run it
 
-Needs Python 3.10+. The web app is prebuilt, so Node is only needed to change it.
-Put the dataset folder `twiggy_genie_v1/` in the project root, then:
+Demo login: You can also sign up with your own.
+
+## Setup
+
+You need Python 3.10+, Node 22 and the dataset folder `twiggy_genie_v1/` (included here).
+
+```bash
+cd web
+npm ci
+npm run build
+cd ..
+```
+
+Then start the app:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File run.ps1     # Windows
@@ -17,10 +28,11 @@ powershell -ExecutionPolicy Bypass -File run.ps1     # Windows
 ./run.sh                                             # macOS / Linux
 ```
 
-Open http://localhost:8000 and sign up. It works without any API key using a rule-based planner.
-The backend reads `.env.local` (Neon CLI output) and `.env`; real environment variables take
-precedence. For the LLM agent, copy `.env.example` to `.env` and set `LLM_API_KEY`.
-Assistant conversations are saved to your account and can be reopened from **Chat history**.
+Open http://localhost:8000.
+
+To use Gemini, copy `.env.example` to `.env` and set `LLM_API_KEY`. Without a key, Genie still
+works with a simpler rule-based planner that understands common phrases only. To use Postgres,
+set `DATABASE_URL`; otherwise it uses a local SQLite file.
 
 ## Get a test token (for the MCP server)
 
@@ -71,63 +83,89 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8000/mcp --transport 
 | `track_order` | PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED |
 | `cancel_order` | Only before preparation starts |
 
-In web chat, Genie adds one plate when no count is specified and shows a preview. If a dosa
-request has multiple matches and no count is specified, Genie asks which option to add first.
-Reply “yes” to place the order, or send a number to change the plate count before confirming.
+## How ordering works
 
-## Group orders
+1. You say what you want.
+2. If several dishes match, Genie shows up to three and asks you to pick.
+3. It adds one plate unless you give a number, then shows the cart, total and delivery time.
+4. You reply "yes" to order. Orders above ₹2,000 need a second "yes".
 
-The host shares a link for the restaurant in their cart. Each friend can build a private selection,
-remove items before submitting, then submit their choices into the host's shared cart. The host
-sees who has submitted and places one combined order.
+In a group order, you share a link, each friend chooses their dishes, and you place one order.
+
+## Feature status
+
+| Feature | Status | Note |
+|---|---|---|
+| Sign-up, login, separate data per user | Done | |
+| Search, cart, orders, order status | Done | |
+| MCP server with 8 tools | Done | Checked with MCP Inspector |
+| Genie chat agent | Partly done | A dish named without a plate count is handled by the rule-based planner, even with a Gemini key |
+| Allergy, diet, ₹2,000 and injected-text checks | Done | Enforced in code |
+| Eval script | Partly done | Rule-based results only; no Gemini results yet |
+| Streaming replies and tool trace | Done | |
+| Order memory ("my usual") | Done | |
+| Live order tracking | Done | |
+| Voice | Built | Chrome or Edge; not covered by automated tests |
+| Hinglish and Hindi | Partly done | Common words and dish names only |
+| Group orders | Done | |
+| Time and weather suggestions | Built | The weather lookup is not covered by live testing |
 
 ## Evals
 
 ```bash
-cd backend && pip install -r requirements-dev.txt && cd ..
-python eval/run_eval.py           # all 40 sample intents
+pip install -r backend/requirements-dev.txt
+python eval/run_eval.py                               # all 40 sample requests
+python eval/run_eval.py --url https://<your-app>      # against the live app
 ```
 
-Results are written to [`eval/results.md`](eval/results.md).
-
-| Planner | Success | Violations | Avg tool calls | Median latency per turn | Cost |
+| Planner | Success | Violations | Avg tool calls | Median time per turn | Cost |
 |---|---|---|---|---|---|
-| Rule-based (no LLM) | 40/40 | 0 | 4.3 | 37 ms (in-process) | $0 |
-| LLM | _run with your key and fill in_ | | | | |
+| Rule-based (no LLM) | 40/40 | 0 | 4.3 | 93 ms (local) | $0 |
+| Gemini | not measured yet | | | | |
 
-**Read the first row with care.** The rule-based planner was developed while looking at these
-intents, so 40/40 is a regression check, not evidence that it understands new wording.
+The rule-based planner was improved while looking at these same requests. So 40/40 shows that
+nothing has broken, not that it understands any new sentence. Details are in
+[`eval/results.md`](eval/results.md).
+
+**One failure and the fix:** Genie started asking "How many plates?" before adding any dish. The
+eval fell from 40/40 to 25/40, because orders stopped at the question instead of reaching the cart
+preview. It now assumes one plate and lets you change the number before saying "yes".
 
 ## Tests
 
 ```bash
-cd backend && python -m pytest
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest
 ```
-Guardrails, confirmation flow, per-user isolation, lifecycle, MCP schemas, agent turns, group
-orders, and the LLM loop against a fake model API.
 
-## Deploy (Render + Neon)
+The tests cover the safety rules, order confirmation, user separation, order status, MCP tools,
+chat turns and group orders. The model is replaced by a fake one in tests.
 
-1. Push this folder, **including `twiggy_genie_v1/`**, to a public GitHub repo.
-2. Link and deploy the Neon project with the Neon CLI; locally, `neon deploy` writes
-   `DATABASE_URL` to `.env.local` for the backend to use.
-3. In Render: New → Blueprint → pick the repo. Set `DATABASE_URL` and `LLM_API_KEY`
-   as environment variables.
-4. Check `/api/health`, then run `python eval/run_eval.py --url https://<your-app>`.
+## Deploy (Render and Neon)
 
-Run a single instance: order-event push and per-user chat locks live in memory.
+1. In Neon, create a project and copy its connection string.
+2. In Render, choose New, then Blueprint, and pick this repo.
+3. Enter `DATABASE_URL` and `LLM_API_KEY`.
+4. Open `/api/health` to check that it is running.
 
-## Bonus features
-
-Voice in and out (Chrome/Edge), Hinglish, group orders by shared link, and suggestions by time
-of day and weather.
+Run only one instance, because live order updates and chat locks are kept in memory.
 
 ## Known limitations
 
-- An external assistant can be told to wait for "yes", but the server cannot see the human.
-  It enforces the preview id, expiry, unchanged cart and the large-order flag. Genie enforces
-  the "yes" itself.
-- The rule-based planner handles common phrasing only.
-- Opening hours are off by default (`ENFORCE_OPEN_HOURS`) so tests behave the same at any hour.
-  `is_open: false` is always enforced.
-- No delivery fee or tax; totals are dish prices.
+- The server cannot see whether a person really said "yes" to an outside assistant. It does check
+  the confirmation id, its expiry, that the cart has not changed, and the large-order flag.
+- Opening hours are ignored unless `ENFORCE_OPEN_HOURS=true`. Closed restaurants are always blocked.
+- There is no delivery fee, tax or real payment.
+- On a free host, the first visit after a quiet period can be slow.
+
+## AI usage log
+
+| Tool | Used for |
+|---|---|
+| Claude | Wrote the first version of the code, tests and documents; reviewed later changes and found bugs |
+| GitHub Copilot | Made follow-up fixes and changes |
+| Gemini API | The model behind Genie's chat when a key is set |
+
+My part: I chose what to change (for example how plate counts and dish choices work, group order
+behaviour and removing a wallet feature), tested the app by hand and asked for fixes.

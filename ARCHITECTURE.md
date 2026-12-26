@@ -17,49 +17,78 @@
                     SQLite / Postgres
 ```
 
-One Python service serves the API, the MCP server and the web app.
+One Python service runs the API, the MCP server and the web app. Genie reaches food and orders
+through the same MCP tools that outside assistants use, so there is one path to test and secure.
+
+## Data model
+
+```
+restaurants 1--* dishes
+users 1--* auth_tokens
+users 1--* cart_items *--1 dishes
+users 1--* confirmations
+users 1--* orders *--1 restaurants
+users 1--* chat_conversations
+users 1--* group_links 1--* group_guests 1--* group_guest_items
+```
+
+| Table | Holds | Worth knowing |
+|---|---|---|
+| `restaurants`, `dishes` | The dataset | Read only. Descriptions are treated as untrusted text |
+| `users` | City, address, diet, allergens, budget | Password stored as a hash |
+| `auth_tokens` | Web, MCP and test tokens | Only the hash is stored, with an expiry |
+| `cart_items` | One cart per user | Records which friend added a line and their diet |
+| `confirmations` | Permission to place one previewed cart | Expires and works once |
+| `orders` | Placed orders and status history | Copies names and prices, so old orders do not change |
+| `chat_conversations` | Saved chats | Also holds what Genie is waiting for |
+| `group_links`, `group_guests`, `group_guest_items` | Group orders | A friend's choices stay private until submitted |
+
+`chat_states` is an older single-chat table, kept so earlier chats can be moved over.
+
+Money is stored as whole rupees. Every query on user data is filtered by the user's id.
 
 ## Where each rule lives
 
 | Rule | Enforced in |
-|------|-------------|
-| Allergens, diet | `guardrails/rules.py`, checked on add, preview and place |
+|---|---|
+| Allergens and diet | `guardrails/rules.py`, checked on add, preview and place |
 | Closed restaurant, delivery area | `commerce/cart.py` |
-| Order needs a preview | `commerce/orders.py` |
-| Above ₹2,000 asks again | `orders.place_order` and `agent/orchestrator.py` |
-| Wait for "yes" | `agent/orchestrator.py`; `place_order` is not offered to the model |
-| Stated allergies persist | `agent/intent.py` + `agent/toolbox.py` adds them to every call |
-| Injected text | `guardrails/sanitize.py` on every vendor string that leaves the service |
+| An order needs a preview | `commerce/orders.py` |
+| Above ₹2,000 asks again | `commerce/orders.py` and `agent/orchestrator.py` |
+| Wait for "yes" | `agent/orchestrator.py`; the model is not given `place_order` |
+| Stated allergies are remembered | `agent/intent.py` and `agent/toolbox.py` |
+| Injected text | `guardrails/sanitize.py` |
 
-## Why the confirmation id lives in code
+## Why the confirmation id is in code
 
-A prompt is a request to a model; it can be ignored or overridden by injected text. The id is a
-random value that only `preview_order` creates. Only its hash is stored, bound to one user and
-one cart fingerprint, with an expiry. `place_order` claims it with a single conditional UPDATE,
-so two simultaneous calls cannot both succeed.
+A prompt only asks a model to behave. The model can ignore it, or text hidden in restaurant data
+can try to change it. So only `preview_order` can create an id. The id is random, only its hash is
+stored, and it is tied to one user and one exact cart. It expires, and `place_order` marks it used
+in a single database update, so two requests at once cannot both succeed.
 
-## How Genie decides to ask or act
+## When Genie asks and when it acts
 
-- **Act** when there is something to search for: a dish, cuisine, meal, taste, budget or time.
-- **Ask one question** when there is nothing ("something nice"), an edit has no target
-  ("make it two" with an empty cart), or a broad word covers several dishes ("biryani").
-- **Explain and offer** when the request cannot be met safely; never substitute silently.
-- **While a question is open**, no preview is created, so a "yes" answers the question and
-  cannot buy an older cart.
+- It **acts** when there is something to search for, such as a dish, cuisine, taste or budget.
+- It **asks** when the request is vague, several dishes match, or an edit has nothing to change.
+- It **explains and offers other dishes** when the request cannot be met safely.
+- While a question is open, it does not preview an order, so a "yes" cannot buy an older cart.
 
-With an LLM key, the model makes these choices from the system prompt; the safety rules above
-still apply in code.
+With a Gemini key, the model handles requests that the rule-based planner does not take first.
+The safety rules apply in both cases.
 
-## Injection defence, in layers
+## Protection against injected text
 
-1. Command-like sentences are stripped from vendor text; descriptions are not returned by any tool.
-2. The model has no tool that changes the address or places an order.
-3. `cancel_order` runs only if the user's own message asks to cancel.
-4. Every order still needs a preview and a human "yes".
+1. Sentences that look like commands are removed from restaurant text.
+2. The model has no tool to change the address or place an order.
+3. An order is cancelled only if the user's own message asks for it.
+4. Every order needs a preview and a "yes".
 
 ## Trade-offs
 
-- **Own agent loop, no framework:** about 100 lines, easy to explain and test.
-- **Rule-based fallback:** the demo survives a missing key or an exhausted free quota.
-- **Simulator computes status from elapsed time:** correct after a restart.
-- **In-memory pub/sub:** fine for one instance; several would need Redis or Postgres NOTIFY.
+| Choice | Why | Cost |
+|---|---|---|
+| Own agent loop, no framework | Small and easy to explain | Features a framework has must be written by hand |
+| Rule-based fallback | The app still works without a key or quota | Two paths to keep correct |
+| Order status worked out from elapsed time | Stays correct after a restart | Simulated, not real delivery |
+| Live updates held in memory | Simple for one server | Several servers would need Redis or similar |
+| Straight-line distance for delivery time | No map service needed | Less accurate than real routes |
