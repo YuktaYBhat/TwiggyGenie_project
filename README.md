@@ -4,9 +4,9 @@ Twiggy Genie lets you order food by chatting. It covers six Indian cities and ha
 food ordering backend, an MCP server that AI assistants such as Claude or Cursor can connect to,
 and Genie, a chat agent on the web that uses the same tools.
 
+Live demo: https://twiggy-genie-3076.onrender.com
 
-
-Demo login: https://twiggy-genie-3076.onrender.com
+Demo login: email `demo@example.com`, password `YOUR-DEMO-PASSWORD`. You can also sign up with your own.
 
 ## Setup
 
