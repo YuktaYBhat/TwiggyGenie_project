@@ -6,7 +6,7 @@ and Genie, a chat agent on the web that uses the same tools.
 
 Live demo: https://twiggy-genie-3076.onrender.com
 
-Demo login: email `demo@example.com`, password `YOUR-DEMO-PASSWORD`. You can also sign up with your own.
+Demo login: email `demo@example.com`, password `guestuser`. You can also sign up with your own.
 
 ## Setup
 
