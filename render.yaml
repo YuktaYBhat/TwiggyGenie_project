@@ -3,6 +3,7 @@ services:
     name: twiggy-genie
     runtime: docker
     plan: free
+    region: ohio
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
