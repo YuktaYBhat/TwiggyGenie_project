@@ -6,7 +6,7 @@ and Genie, a chat agent on the web that uses the same tools.
 
 Live demo: https://twiggy-genie-3076.onrender.com
 
-Demo login: email `demo@example.com`, password `guestuser`. You can also sign up with your own.
+Getting Started: Visit the live application and create your own account using the Sign Up option to start ordering food through chat.
 
 ## Setup
 
