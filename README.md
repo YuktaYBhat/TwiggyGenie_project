@@ -6,7 +6,7 @@ and Genie, a chat agent on the web that uses the same tools.
 
 
 
-Demo login: You can also sign up with your own.
+Demo login: https://twiggy-genie-3076.onrender.com
 
 ## Setup
 
